@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "week_start_date": "2026-12-07",
+  "notes": "Victorian summer budget-conscious weekly plan: repeatable weekday overnight oats and weekend eggs on toast, three batch-prepped lunches (Mediterranean quinoa, tuna pasta salad, and Mexican chicken bowls), and seven family-friendly dinners scaled for 3 with seafood and steak well spaced across the week.",
+  "days": [
+    {
+      "date": "2026-12-07",
+      "day_of_week": "monday",
+      "meals": [
+        {
+          "slot": "breakfast",
+          "meal_id": "protein_oats_summer_berries",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        },
+        {
+          "slot": "lunch",
+          "meal_id": "mediterranean_chicken_chickpea_quinoa_bowl",
+          "personal_servings": 1,
+          "household_multiplier": 3,
+          "is_leftover": false
+        },
+        {
+          "slot": "dinner",
+          "meal_id": "grilled_white_fish_summer_tacos",
+          "personal_servings": 1,
+          "household_multiplier": 3,
+          "is_leftover": false
+        },
+        {
+          "slot": "snack",
+          "meal_id": "apple_natural_peanut_butter",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "day_of_week": "tuesday",
+      "meals": [
+        {
+          "slot": "breakfast",
+          "meal_id": "protein_oats_summer_berries",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        },
+        {
+          "slot": "lunch",
+          "meal_id": "mediterranean_chicken_chickpea_quinoa_bowl",
+          "personal_servings": 1,
+          "household_multiplier": 0,
+          "is_leftover": true
+        },
+        {
+          "slot": "dinner",
+          "meal_id": "classic_lean_spaghetti_bolognese",
+          "personal_servings": 1,
+          "household_multiplier": 3,
+          "is_leftover": false
+        },
+        {
+          "slot": "snack",
+          "meal_id": "apple_natural_peanut_butter",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "day_of_week": "wednesday",
+      "meals": [
+        {
+          "slot": "breakfast",
+          "meal_id": "protein_oats_summer_berries",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        },
+        {
+          "slot": "lunch",
+          "meal_id": "mediterranean_chicken_chickpea_quinoa_bowl",
+          "personal_servings": 1,
+          "household_multiplier": 0,
+          "is_leftover": true
+        },
+        {
+          "slot": "dinner",
+          "meal_id": "teriyaki_chicken_summer_veg_stir_fry",
+          "personal_servings": 1,
+          "household_multiplier": 3,
+          "is_leftover": false
+        },
+        {
+          "slot": "snack",
+          "meal_id": "apple_natural_peanut_butter",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "day_of_week": "thursday",
+      "meals": [
+        {
+          "slot": "breakfast",
+          "meal_id": "protein_oats_summer_berries",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        },
+        {
+          "slot": "lunch",
+          "meal_id": "mediterranean_tuna_cannellini_pasta_salad",
+          "personal_servings": 1,
+          "household_multiplier": 2,
+          "is_leftover": false
+        },
+        {
+          "slot": "dinner",
+          "meal_id": "mild_chicken_chickpea_coconut_curry",
+          "personal_servings": 1,
+          "household_multiplier": 3,
+          "is_leftover": false
+        },
+        {
+          "slot": "snack",
+          "meal_id": "apple_natural_peanut_butter",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "day_of_week": "friday",
+      "meals": [
+        {
+          "slot": "breakfast",
+          "meal_id": "protein_oats_summer_berries",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        },
+        {
+          "slot": "lunch",
+          "meal_id": "mediterranean_tuna_cannellini_pasta_salad",
+          "personal_servings": 1,
+          "household_multiplier": 0,
+          "is_leftover": true
+        },
+        {
+          "slot": "dinner",
+          "meal_id": "lean_sausages_mash_summer_greens",
+          "personal_servings": 1,
+          "household_multiplier": 3,
+          "is_leftover": false
+        },
+        {
+          "slot": "snack",
+          "meal_id": "apple_natural_peanut_butter",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "day_of_week": "saturday",
+      "meals": [
+        {
+          "slot": "breakfast",
+          "meal_id": "scrambled_eggs_cottage_cheese_toast",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        },
+        {
+          "slot": "lunch",
+          "meal_id": "mexican_chicken_black_bean_bowl",
+          "personal_servings": 1,
+          "household_multiplier": 2,
+          "is_leftover": false
+        },
+        {
+          "slot": "dinner",
+          "meal_id": "rump_steak_oven_chips_salad",
+          "personal_servings": 1,
+          "household_multiplier": 3,
+          "is_leftover": false
+        },
+        {
+          "slot": "snack",
+          "meal_id": "greek_yoghurt_berries_snack",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        },
+        {
+          "slot": "snack",
+          "meal_id": "apple_natural_peanut_butter",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-13",
+      "day_of_week": "sunday",
+      "meals": [
+        {
+          "slot": "breakfast",
+          "meal_id": "scrambled_eggs_cottage_cheese_toast",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        },
+        {
+          "slot": "lunch",
+          "meal_id": "mexican_chicken_black_bean_bowl",
+          "personal_servings": 1,
+          "household_multiplier": 0,
+          "is_leftover": true
+        },
+        {
+          "slot": "dinner",
+          "meal_id": "chicken_schnitzel_summer_slaw",
+          "personal_servings": 1,
+          "household_multiplier": 3,
+          "is_leftover": false
+        },
+        {
+          "slot": "snack",
+          "meal_id": "apple_natural_peanut_butter",
+          "personal_servings": 1,
+          "household_multiplier": 1,
+          "is_leftover": false
+        }
+      ]
+    }
+  ]
+}
