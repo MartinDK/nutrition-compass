@@ -8,68 +8,70 @@
 
   var HELP_SECTIONS = [
     {
+      id: "weekly-planning",
       title: "WEEKLY PLANNING",
-      meta: "Copy into agy · replace YYYY-MM-DD and bracketed fields",
+      hasDatePicker: true,
       items: [
         {
           type: "prompt",
-          title: "Standard next week",
-          text:
-            "Follow skill/SKILL.md to plan my weekly menu starting Monday YYYY-MM-DD. Use my current data/preferences.json, generate data/weekly-plan.json, run python3 scripts/build_dashboard_data.py, verify zero tolerance warnings, and summarise the week."
+          title: "Next week",
+          text: "Create a new menu for {WEEK}."
         },
         {
           type: "prompt",
-          title: "With one-off changes",
+          title: "Next week with changes",
           text:
-            "Follow skill/SKILL.md to plan my weekly menu starting Monday YYYY-MM-DD. Changes this week: [e.g. 4 people for dinner on Wednesday / skip fish / include spaghetti bolognese]. Update data/weekly-plan.json, rebuild dashboard data, and verify tolerances."
+            "Create a new menu for {WEEK}. Changes: 4 people for dinner on Wednesday, skip fish, and include spaghetti bolognese."
         },
         {
           type: "prompt",
-          title: "Tighter budget week",
+          title: "Budget week",
           text:
-            "Follow skill/SKILL.md to plan my weekly menu starting Monday YYYY-MM-DD. Keep costs extra lean this week (skip steak and fish, favour legumes, chicken, and mince). Rebuild dashboard data and verify tolerances."
+            "Create an extra budget-friendly menu for {WEEK} — skip steak and fish and lean on chicken, mince, and legumes."
         }
       ]
     },
     {
+      id: "meal-library",
       title: "MEAL LIBRARY & PREFERENCES",
       meta: "Update recipes, ingredients, exclusions, and seasonal staples",
       items: [
         {
           type: "prompt",
-          title: "Add a new meal",
+          title: "Add a meal",
           text:
-            "Read AGENTS.md, docs/schemas.md, data/ingredients.json, and data/meals.json. Add a new [breakfast/lunch/dinner/snack] for [meal name] using canonical g/ml raw weights, add any missing Australian AFCD ingredients to data/ingredients.json, and run python3 -m unittest discover -s tests -v to verify."
+            "Add [meal name] as a new [breakfast/lunch/dinner/snack] to my meal library."
         },
         {
           type: "prompt",
-          title: "Adjust or swap a meal",
+          title: "Edit a meal",
           text:
-            "Read AGENTS.md, data/meals.json, and data/ingredients.json. Update [meal_id] to [describe change], keep all ingredient_ids valid, and run python3 -m unittest discover -s tests -v."
+            "Update [meal name] in my meal library to [describe change]."
         },
         {
           type: "prompt",
-          title: "Update exclusions or preferences",
+          title: "Update preferences",
           text:
-            "Read AGENTS.md and data/preferences.json. Add [food/rule] to [mandatory_exclusions/dislikes/budget notes] without changing my 2,000 kcal target, then run python3 -m unittest discover -s tests -v."
+            "Update my preferences to [add a dislike / exclusion / budget note] without changing my 2,000 kcal target."
         },
         {
           type: "prompt",
-          title: "Seasonal library refresh",
+          title: "Seasonal refresh",
           text:
-            "Read AGENTS.md, docs/schemas.md, data/meals.json, and data/ingredients.json. Suggest a [Autumn/Winter/Spring/Summer] refresh for Melbourne seasonal produce: keep my favourite staples, propose replacements for out-of-season meals, and wait for my approval before editing."
+            "Suggest a [Autumn/Winter/Spring/Summer] refresh for my meal library using Melbourne seasonal produce, and wait for my approval before editing."
         }
       ]
     },
     {
+      id: "maintenance",
       title: "MAINTENANCE & COMMANDS",
       meta: "Validation, agy commands, and local server",
       items: [
         {
           type: "prompt",
-          title: "Rebuild after manual nvim edits",
+          title: "Rebuild after edits",
           text:
-            "Run python3 -m unittest discover -s tests -v and python3 scripts/build_dashboard_data.py to validate my manual edits in data/ and refresh the dashboard."
+            "I edited my data files manually — please run the tests and rebuild the dashboard."
         },
         {
           type: "reference",
@@ -120,6 +122,7 @@
     activeView: "today",
     selectedDayIndex: 0,
     todayIsoDate: getLocalIsoDate(new Date()),
+    helpPlanDate: "",
     expandedTodayKeys: Object.create(null),
     expandedLibraryIds: Object.create(null),
     collapsedBatchIds: Object.create(null),
@@ -151,6 +154,8 @@
           node.checked = Boolean(val);
         } else if (key === "disabled") {
           node.disabled = Boolean(val);
+        } else if (key === "value") {
+          node.value = String(val);
         } else if (key.indexOf("on") === 0 && typeof val === "function") {
           node.addEventListener(key.slice(2).toLowerCase(), val);
         } else {
@@ -186,6 +191,28 @@
     var month = String(dateObj.getMonth() + 1).padStart(2, "0");
     var day = String(dateObj.getDate()).padStart(2, "0");
     return year + "-" + month + "-" + day;
+  }
+
+  function parseLocalIsoDate(isoDate) {
+    if (!isoDate || typeof isoDate !== "string") {
+      return null;
+    }
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+    if (!match) {
+      return null;
+    }
+    var year = parseInt(match[1], 10);
+    var month = parseInt(match[2], 10);
+    var day = parseInt(match[3], 10);
+    var dateObj = new Date(year, month - 1, day, 12, 0, 0);
+    if (
+      dateObj.getFullYear() !== year ||
+      dateObj.getMonth() !== month - 1 ||
+      dateObj.getDate() !== day
+    ) {
+      return null;
+    }
+    return dateObj;
   }
 
   function formatNumber(value, maxDecimals) {
@@ -1612,13 +1639,40 @@
      View 5: Help
      ------------------------------------------------------------------------ */
 
-  function renderCopyButton(textToCopy, label) {
+  function resolveHelpWeekPhrase() {
+    var selectedDate = state.helpPlanDate;
+    var parsed = parseLocalIsoDate(selectedDate);
+    if (!parsed) {
+      return "next week";
+    }
+    return parsed.getDay() === 1
+      ? "the week starting Monday " + selectedDate
+      : "the week starting " + selectedDate;
+  }
+
+  function resolveHelpPromptText(templateText) {
+    return String(templateText || "").replace(/\{WEEK\}/g, resolveHelpWeekPhrase());
+  }
+
+  function updateHelpPromptDates(sectionEl) {
+    if (!sectionEl) {
+      return;
+    }
+    var blocks = sectionEl.querySelectorAll("[data-prompt-template]");
+    for (var i = 0; i < blocks.length; i++) {
+      var template = blocks[i].getAttribute("data-prompt-template");
+      blocks[i].textContent = resolveHelpPromptText(template);
+    }
+  }
+
+  function renderCopyButton(getText, label) {
     var btn = el("button", {
       type: "button",
       className: "btn-outline copy-btn",
       text: "Copy",
       "aria-label": "Copy " + label,
       onClick: function () {
+        var textToCopy = typeof getText === "function" ? getText() : getText;
         copyTextToClipboard(textToCopy).then(function (ok) {
           if (btn._copyResetTimer) {
             clearTimeout(btn._copyResetTimer);
@@ -1657,14 +1711,23 @@
     }
 
     var isCommand = item.type === "command";
+    var hasWeekToken = item.text.indexOf("{WEEK}") !== -1;
+    var renderedText = hasWeekToken ? resolveHelpPromptText(item.text) : item.text;
+
     return el("div", { className: "help-item" }, [
       el("div", { className: "help-item-head" }, [
         el("h3", { className: "help-item-title", text: item.title }),
-        renderCopyButton(item.text, item.title)
+        renderCopyButton(
+          function () {
+            return hasWeekToken ? resolveHelpPromptText(item.text) : item.text;
+          },
+          item.title
+        )
       ]),
       el("pre", {
         className: "prompt-block" + (isCommand ? " prompt-block--cmd" : ""),
-        text: item.text
+        "data-prompt-template": hasWeekToken ? item.text : null,
+        text: renderedText
       })
     ]);
   }
@@ -1673,25 +1736,80 @@
     var frag = document.createDocumentFragment();
 
     for (var s = 0; s < HELP_SECTIONS.length; s++) {
-      var sectionDef = HELP_SECTIONS[s];
-      var list = el("div", { className: "help-list" });
-      for (var i = 0; i < sectionDef.items.length; i++) {
-        list.appendChild(renderHelpItem(sectionDef.items[i]));
-      }
+      (function (sectionDef) {
+        var list = el("div", { className: "help-list" });
+        for (var i = 0; i < sectionDef.items.length; i++) {
+          list.appendChild(renderHelpItem(sectionDef.items[i]));
+        }
 
-      frag.appendChild(
-        el("section", { className: "section" }, [
+        var sectionEl = el("section", { className: "section" });
+        var headerRight = null;
+
+        if (sectionDef.hasDatePicker) {
+          var dateInput = el("input", {
+            type: "date",
+            id: "help-plan-date",
+            className: "date-input",
+            value: state.helpPlanDate || "",
+            "aria-label": "Optional specific week start date"
+          });
+
+          var clearBtn = el("button", {
+            type: "button",
+            className: "btn-outline copy-btn",
+            text: "Clear",
+            hidden: !state.helpPlanDate,
+            onClick: function () {
+              state.helpPlanDate = "";
+              dateInput.value = "";
+              clearBtn.hidden = true;
+              updateHelpPromptDates(sectionEl);
+            }
+          });
+
+          var handleDateUpdate = function () {
+            if (!dateInput.value) {
+              state.helpPlanDate = "";
+              clearBtn.hidden = true;
+              updateHelpPromptDates(sectionEl);
+            } else if (parseLocalIsoDate(dateInput.value)) {
+              state.helpPlanDate = dateInput.value;
+              clearBtn.hidden = false;
+              updateHelpPromptDates(sectionEl);
+            }
+          };
+
+          dateInput.addEventListener("input", handleDateUpdate);
+          dateInput.addEventListener("change", handleDateUpdate);
+
+          headerRight = el("div", { className: "section-controls help-date-control" }, [
+            el("label", {
+              className: "help-date-label",
+              "for": "help-plan-date",
+              text: "Specific week"
+            }),
+            dateInput,
+            clearBtn
+          ]);
+        } else if (sectionDef.meta) {
+          headerRight = el("span", { className: "section-meta", text: sectionDef.meta });
+        }
+
+        sectionEl.appendChild(
           el("div", { className: "section-inner" }, [
-            el("div", { className: "section-header" }, [
+            el("div", {
+              className:
+                "section-header" + (sectionDef.hasDatePicker ? " section-header--aligned" : "")
+            }, [
               el("h2", { className: "section-title", text: sectionDef.title }),
-              sectionDef.meta
-                ? el("span", { className: "section-meta", text: sectionDef.meta })
-                : null
+              headerRight
             ]),
             list
           ])
-        ])
-      );
+        );
+
+        frag.appendChild(sectionEl);
+      })(HELP_SECTIONS[s]);
     }
 
     return frag;
