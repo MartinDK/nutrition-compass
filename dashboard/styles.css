@@ -991,6 +991,89 @@ button {
 }
 
 /* --------------------------------------------------------------------------
+   Help View
+   -------------------------------------------------------------------------- */
+
+.help-list {
+  border-top: 1px solid var(--border);
+}
+
+.help-item {
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+}
+
+.help-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.help-item-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.copy-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  flex-shrink: 0;
+}
+
+.prompt-block {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+}
+
+.prompt-block--cmd {
+  color: var(--accent);
+}
+
+.cmd-ref-list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+}
+
+.cmd-ref-row {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 6px 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.cmd-ref-row:last-child {
+  border-bottom: 0;
+}
+
+.cmd-ref-name {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cmd-ref-desc {
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
    Empty & Error States
    -------------------------------------------------------------------------- */
 
@@ -1196,5 +1279,10 @@ button {
   .meal-detail,
   .batch-body {
     padding: 12px 8px 14px 10px;
+  }
+
+  .cmd-ref-row {
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 4px 12px;
   }
 }

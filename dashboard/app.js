@@ -4,7 +4,94 @@
   var DATA_URL = "./dashboard-data.json";
   var THEME_STORAGE_KEY = "nutrition-compass:theme";
   var SHOPPING_STORAGE_PREFIX = "nutrition-compass:shopping:";
-  var VALID_VIEWS = ["today", "week", "shopping", "library"];
+  var VALID_VIEWS = ["today", "week", "shopping", "library", "help"];
+
+  var HELP_SECTIONS = [
+    {
+      title: "WEEKLY PLANNING",
+      meta: "Copy into agy · replace YYYY-MM-DD and bracketed fields",
+      items: [
+        {
+          type: "prompt",
+          title: "Standard next week",
+          text:
+            "Follow skill/SKILL.md to plan my weekly menu starting Monday YYYY-MM-DD. Use my current data/preferences.json, generate data/weekly-plan.json, run python3 scripts/build_dashboard_data.py, verify zero tolerance warnings, and summarise the week."
+        },
+        {
+          type: "prompt",
+          title: "With one-off changes",
+          text:
+            "Follow skill/SKILL.md to plan my weekly menu starting Monday YYYY-MM-DD. Changes this week: [e.g. 4 people for dinner on Wednesday / skip fish / include spaghetti bolognese]. Update data/weekly-plan.json, rebuild dashboard data, and verify tolerances."
+        },
+        {
+          type: "prompt",
+          title: "Tighter budget week",
+          text:
+            "Follow skill/SKILL.md to plan my weekly menu starting Monday YYYY-MM-DD. Keep costs extra lean this week (skip steak and fish, favour legumes, chicken, and mince). Rebuild dashboard data and verify tolerances."
+        }
+      ]
+    },
+    {
+      title: "MEAL LIBRARY & PREFERENCES",
+      meta: "Update recipes, ingredients, exclusions, and seasonal staples",
+      items: [
+        {
+          type: "prompt",
+          title: "Add a new meal",
+          text:
+            "Read AGENTS.md, docs/schemas.md, data/ingredients.json, and data/meals.json. Add a new [breakfast/lunch/dinner/snack] for [meal name] using canonical g/ml raw weights, add any missing Australian AFCD ingredients to data/ingredients.json, and run python3 -m unittest discover -s tests -v to verify."
+        },
+        {
+          type: "prompt",
+          title: "Adjust or swap a meal",
+          text:
+            "Read AGENTS.md, data/meals.json, and data/ingredients.json. Update [meal_id] to [describe change], keep all ingredient_ids valid, and run python3 -m unittest discover -s tests -v."
+        },
+        {
+          type: "prompt",
+          title: "Update exclusions or preferences",
+          text:
+            "Read AGENTS.md and data/preferences.json. Add [food/rule] to [mandatory_exclusions/dislikes/budget notes] without changing my 2,000 kcal target, then run python3 -m unittest discover -s tests -v."
+        },
+        {
+          type: "prompt",
+          title: "Seasonal library refresh",
+          text:
+            "Read AGENTS.md, docs/schemas.md, data/meals.json, and data/ingredients.json. Suggest a [Autumn/Winter/Spring/Summer] refresh for Melbourne seasonal produce: keep my favourite staples, propose replacements for out-of-season meals, and wait for my approval before editing."
+        }
+      ]
+    },
+    {
+      title: "MAINTENANCE & COMMANDS",
+      meta: "Validation, agy commands, and local server",
+      items: [
+        {
+          type: "prompt",
+          title: "Rebuild after manual nvim edits",
+          text:
+            "Run python3 -m unittest discover -s tests -v and python3 scripts/build_dashboard_data.py to validate my manual edits in data/ and refresh the dashboard."
+        },
+        {
+          type: "reference",
+          title: "Useful agy commands",
+          commands: [
+            { cmd: "/clear", desc: "Start a fresh conversation context without exiting agy." },
+            { cmd: "/diff", desc: "Review uncommitted changes made during the session." },
+            { cmd: "/model", desc: "View or switch the active model." },
+            { cmd: "/context", desc: "Inspect current context usage and loaded files." },
+            { cmd: "/permissions", desc: "View or adjust command and tool approval settings." },
+            { cmd: "/exit", desc: "Quit the current agy session." }
+          ]
+        },
+        {
+          type: "command",
+          title: "Start dashboard server",
+          text:
+            'python3 -m http.server 8080 --directory dashboard --bind "$(tailscale ip -4)"'
+        }
+      ]
+    }
+  ];
 
   var MACRO_SPECS = [
     { key: "kcal", label: "Calories", unit: "kcal", short: "kcal" },
@@ -190,6 +277,63 @@
     } catch (_) {
       // Ignore storage quota / privacy mode errors.
     }
+  }
+
+  function fallbackCopyText(text) {
+    var textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.setAttribute("aria-hidden", "true");
+    textarea.style.position = "fixed";
+    textarea.style.top = "-9999px";
+    textarea.style.left = "-9999px";
+    textarea.style.opacity = "0";
+    textarea.style.fontSize = "16px";
+    document.body.appendChild(textarea);
+
+    var selection = document.getSelection ? document.getSelection() : null;
+    var previousRange =
+      selection && selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
+
+    textarea.focus();
+    textarea.select();
+    if (typeof textarea.setSelectionRange === "function") {
+      textarea.setSelectionRange(0, textarea.value.length);
+    }
+
+    var copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (_) {
+      copied = false;
+    }
+
+    document.body.removeChild(textarea);
+
+    if (previousRange && selection) {
+      selection.removeAllRanges();
+      selection.addRange(previousRange);
+    }
+
+    return copied;
+  }
+
+  function copyTextToClipboard(text) {
+    if (
+      window.isSecureContext &&
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === "function"
+    ) {
+      return navigator.clipboard.writeText(text).then(
+        function () {
+          return true;
+        },
+        function () {
+          return fallbackCopyText(text);
+        }
+      );
+    }
+    return Promise.resolve(fallbackCopyText(text));
   }
 
   /* ------------------------------------------------------------------------
@@ -1465,6 +1609,95 @@
   }
 
   /* ------------------------------------------------------------------------
+     View 5: Help
+     ------------------------------------------------------------------------ */
+
+  function renderCopyButton(textToCopy, label) {
+    var btn = el("button", {
+      type: "button",
+      className: "btn-outline copy-btn",
+      text: "Copy",
+      "aria-label": "Copy " + label,
+      onClick: function () {
+        copyTextToClipboard(textToCopy).then(function (ok) {
+          if (btn._copyResetTimer) {
+            clearTimeout(btn._copyResetTimer);
+          }
+          btn.textContent = ok ? "Copied" : "Copy failed";
+          btn.classList.toggle("is-active", Boolean(ok));
+          btn._copyResetTimer = setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("is-active");
+            btn._copyResetTimer = null;
+          }, 1500);
+        });
+      }
+    });
+    return btn;
+  }
+
+  function renderHelpItem(item) {
+    if (item.type === "reference") {
+      var cmdList = el("ul", { className: "cmd-ref-list" });
+      for (var i = 0; i < item.commands.length; i++) {
+        var entry = item.commands[i];
+        cmdList.appendChild(
+          el("li", { className: "cmd-ref-row" }, [
+            el("code", { className: "cmd-ref-name", text: entry.cmd }),
+            el("span", { className: "cmd-ref-desc", text: entry.desc })
+          ])
+        );
+      }
+      return el("div", { className: "help-item" }, [
+        el("div", { className: "help-item-head" }, [
+          el("h3", { className: "help-item-title", text: item.title })
+        ]),
+        cmdList
+      ]);
+    }
+
+    var isCommand = item.type === "command";
+    return el("div", { className: "help-item" }, [
+      el("div", { className: "help-item-head" }, [
+        el("h3", { className: "help-item-title", text: item.title }),
+        renderCopyButton(item.text, item.title)
+      ]),
+      el("pre", {
+        className: "prompt-block" + (isCommand ? " prompt-block--cmd" : ""),
+        text: item.text
+      })
+    ]);
+  }
+
+  function renderHelpView() {
+    var frag = document.createDocumentFragment();
+
+    for (var s = 0; s < HELP_SECTIONS.length; s++) {
+      var sectionDef = HELP_SECTIONS[s];
+      var list = el("div", { className: "help-list" });
+      for (var i = 0; i < sectionDef.items.length; i++) {
+        list.appendChild(renderHelpItem(sectionDef.items[i]));
+      }
+
+      frag.appendChild(
+        el("section", { className: "section" }, [
+          el("div", { className: "section-inner" }, [
+            el("div", { className: "section-header" }, [
+              el("h2", { className: "section-title", text: sectionDef.title }),
+              sectionDef.meta
+                ? el("span", { className: "section-meta", text: sectionDef.meta })
+                : null
+            ]),
+            list
+          ])
+        ])
+      );
+    }
+
+    return frag;
+  }
+
+  /* ------------------------------------------------------------------------
      Root Render & Footer
      ------------------------------------------------------------------------ */
 
@@ -1496,6 +1729,11 @@
       return;
     }
     root.textContent = "";
+
+    if (state.activeView === "help") {
+      root.appendChild(renderHelpView());
+      return;
+    }
 
     if (state.loadError || !state.data) {
       root.appendChild(renderEmptyState());
@@ -1554,6 +1792,9 @@
     state.activeView = getViewFromHash();
     syncNavTabs();
     bindEvents();
+    if (state.activeView === "help") {
+      renderApp();
+    }
     loadDashboardData();
   }
 
