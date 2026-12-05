@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Local runtime / generated dashboard output (optional if you prefer to regenerate)
+dashboard/dashboard-data.json
+
+# Editor swap files
+*.swp
+*.swo
