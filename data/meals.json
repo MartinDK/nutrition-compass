@@ -1,0 +1,1164 @@
+{
+  "schema_version": "1.0",
+  "meals": [
+    {
+      "id": "protein_oats_summer_berries",
+      "name": "High-Protein Overnight Oats with Summer Berries",
+      "meal_type": "breakfast",
+      "season": "summer",
+      "batch_friendly": true,
+      "default_servings": 1,
+      "prep_time_min": 5,
+      "tags": ["quick", "high_protein", "repeatable"],
+      "ingredients": [
+        {
+          "ingredient_id": "rolled_oats",
+          "quantity": 60,
+          "unit": "g",
+          "display_note": "2/3 cup"
+        },
+        {
+          "ingredient_id": "whey_protein_powder",
+          "quantity": 30,
+          "unit": "g",
+          "display_note": "1 scoop"
+        },
+        {
+          "ingredient_id": "high_protein_greek_yoghurt",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "reduced_fat_milk",
+          "quantity": 150,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "frozen_mixed_berries",
+          "quantity": 80,
+          "unit": "g",
+          "display_note": "approx. 1/2 cup"
+        },
+        {
+          "ingredient_id": "chia_seeds",
+          "quantity": 10,
+          "unit": "g",
+          "display_note": "approx. 1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Whisk rolled oats, whey protein powder, chia seeds, Greek yoghurt, and reduced-fat milk in a jar or container until smooth.",
+        "Top with frozen mixed berries, seal, and refrigerate overnight (or for at least 30 minutes).",
+        "Stir well and serve chilled."
+      ]
+    },
+    {
+      "id": "greek_yoghurt_nectarine_oat_bowl",
+      "name": "Greek Yoghurt Bowl with Victorian Nectarine & Oats",
+      "meal_type": "breakfast",
+      "season": "summer",
+      "batch_friendly": false,
+      "default_servings": 1,
+      "prep_time_min": 5,
+      "tags": ["quick", "high_protein", "no_cook", "repeatable"],
+      "ingredients": [
+        {
+          "ingredient_id": "high_protein_greek_yoghurt",
+          "quantity": 250,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "whey_protein_powder",
+          "quantity": 15,
+          "unit": "g",
+          "display_note": "1/2 scoop"
+        },
+        {
+          "ingredient_id": "rolled_oats",
+          "quantity": 45,
+          "unit": "g",
+          "display_note": "1/2 cup"
+        },
+        {
+          "ingredient_id": "nectarine",
+          "quantity": 140,
+          "unit": "g",
+          "prep_note": "sliced",
+          "display_note": "1 medium nectarine"
+        },
+        {
+          "ingredient_id": "chia_seeds",
+          "quantity": 10,
+          "unit": "g",
+          "display_note": "approx. 1 tbsp"
+        },
+        {
+          "ingredient_id": "honey",
+          "quantity": 10,
+          "unit": "g",
+          "display_note": "approx. 1.5 tsp"
+        }
+      ],
+      "instructions": [
+        "Stir the whey protein powder into the Greek yoghurt until smooth.",
+        "Top with rolled oats, sliced nectarine, and chia seeds.",
+        "Finish with a drizzle of honey and serve immediately."
+      ]
+    },
+    {
+      "id": "scrambled_eggs_cottage_cheese_toast",
+      "name": "High-Protein Scrambled Eggs & Cottage Cheese on Wholemeal Toast",
+      "meal_type": "breakfast",
+      "season": "all",
+      "batch_friendly": false,
+      "default_servings": 1,
+      "prep_time_min": 10,
+      "tags": ["quick", "high_protein", "savoury", "repeatable"],
+      "ingredients": [
+        {
+          "ingredient_id": "eggs_whole",
+          "quantity": 100,
+          "unit": "g",
+          "display_note": "2 large eggs"
+        },
+        {
+          "ingredient_id": "cottage_cheese_low_fat",
+          "quantity": 100,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "wholemeal_bread",
+          "quantity": 76,
+          "unit": "g",
+          "display_note": "2 slices"
+        },
+        {
+          "ingredient_id": "baby_spinach",
+          "quantity": 40,
+          "unit": "g",
+          "display_note": "1 handful"
+        },
+        {
+          "ingredient_id": "cherry_tomatoes",
+          "quantity": 80,
+          "unit": "g",
+          "prep_note": "halved"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 5,
+          "unit": "ml",
+          "display_note": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Whisk eggs with cottage cheese and a pinch of black pepper.",
+        "Heat olive oil in a non-stick pan over medium-low heat, wilt the baby spinach for 1 minute, then pour in the egg mixture.",
+        "Gently fold until softly set while toasting the wholemeal bread.",
+        "Serve the scrambled eggs on toast with halved cherry tomatoes on the side."
+      ]
+    },
+    {
+      "id": "mexican_chicken_black_bean_bowl",
+      "name": "Mexican Chicken, Black Bean & Brown Rice Bowl",
+      "meal_type": "lunch",
+      "season": "summer",
+      "batch_friendly": true,
+      "default_servings": 1,
+      "prep_time_min": 25,
+      "tags": ["batch_prep", "mexican", "high_protein", "high_fibre"],
+      "ingredients": [
+        {
+          "ingredient_id": "chicken_breast_raw",
+          "quantity": 150,
+          "unit": "g",
+          "prep_note": "diced"
+        },
+        {
+          "ingredient_id": "brown_rice_dry",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "canned_black_beans",
+          "quantity": 100,
+          "unit": "g",
+          "prep_note": "drained and rinsed"
+        },
+        {
+          "ingredient_id": "canned_sweet_corn",
+          "quantity": 60,
+          "unit": "g",
+          "prep_note": "drained"
+        },
+        {
+          "ingredient_id": "red_capsicum",
+          "quantity": 60,
+          "unit": "g",
+          "prep_note": "diced",
+          "display_note": "approx. 1/3 capsicum"
+        },
+        {
+          "ingredient_id": "cherry_tomatoes",
+          "quantity": 60,
+          "unit": "g",
+          "prep_note": "halved"
+        },
+        {
+          "ingredient_id": "red_onion",
+          "quantity": 25,
+          "unit": "g",
+          "prep_note": "finely diced"
+        },
+        {
+          "ingredient_id": "fresh_coriander",
+          "quantity": 10,
+          "unit": "g",
+          "prep_note": "chopped",
+          "display_note": "1 handful"
+        },
+        {
+          "ingredient_id": "lime_juice",
+          "quantity": 15,
+          "unit": "ml",
+          "display_note": "1 tbsp"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 5,
+          "unit": "ml",
+          "display_note": "1 tsp"
+        },
+        {
+          "ingredient_id": "ground_cumin",
+          "quantity": 2.5,
+          "unit": "g",
+          "display_note": "1 tsp"
+        },
+        {
+          "ingredient_id": "smoked_paprika",
+          "quantity": 2.5,
+          "unit": "g",
+          "display_note": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Cook brown rice in boiling water according to packet instructions, then drain and cool slightly.",
+        "Toss diced chicken breast with cumin, smoked paprika, and olive oil, then sear in a hot pan for 6–8 minutes until cooked through.",
+        "Combine rice, spiced chicken, black beans, sweet corn, capsicum, cherry tomatoes, and red onion in meal-prep containers.",
+        "Finish with lime juice and fresh coriander before serving (works well chilled or reheated)."
+      ]
+    },
+    {
+      "id": "mediterranean_chicken_chickpea_quinoa_bowl",
+      "name": "Mediterranean Lemon Chicken, Chickpea & Quinoa Bowl",
+      "meal_type": "lunch",
+      "season": "summer",
+      "batch_friendly": true,
+      "default_servings": 1,
+      "prep_time_min": 25,
+      "tags": ["batch_prep", "mediterranean", "high_protein", "high_fibre"],
+      "ingredients": [
+        {
+          "ingredient_id": "chicken_breast_raw",
+          "quantity": 140,
+          "unit": "g",
+          "prep_note": "sliced"
+        },
+        {
+          "ingredient_id": "quinoa_dry",
+          "quantity": 55,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "canned_chickpeas",
+          "quantity": 80,
+          "unit": "g",
+          "prep_note": "drained and rinsed"
+        },
+        {
+          "ingredient_id": "lebanese_cucumber",
+          "quantity": 80,
+          "unit": "g",
+          "prep_note": "diced",
+          "display_note": "approx. 1/2 cucumber"
+        },
+        {
+          "ingredient_id": "cherry_tomatoes",
+          "quantity": 80,
+          "unit": "g",
+          "prep_note": "halved"
+        },
+        {
+          "ingredient_id": "baby_spinach",
+          "quantity": 40,
+          "unit": "g",
+          "display_note": "1 handful"
+        },
+        {
+          "ingredient_id": "reduced_fat_feta",
+          "quantity": 25,
+          "unit": "g",
+          "prep_note": "crumbled"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 8,
+          "unit": "ml",
+          "display_note": "approx. 1.5 tsp"
+        },
+        {
+          "ingredient_id": "lemon_juice",
+          "quantity": 15,
+          "unit": "ml",
+          "display_note": "1 tbsp"
+        },
+        {
+          "ingredient_id": "dried_oregano",
+          "quantity": 1.5,
+          "unit": "g",
+          "display_note": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Rinse quinoa and simmer in twice its volume of water for 12–15 minutes until fluffy, then cool.",
+        "Season chicken breast with dried oregano and half the olive oil, pan-sear for 6–8 minutes until cooked through, and slice.",
+        "Assemble quinoa, chickpeas, baby spinach, cucumber, cherry tomatoes, and chicken in containers.",
+        "Top with crumbled feta and dress with remaining olive oil and lemon juice."
+      ]
+    },
+    {
+      "id": "smoky_beef_kidney_bean_burrito_bowl",
+      "name": "Smoky Lean Beef & Kidney Bean Burrito Bowl",
+      "meal_type": "lunch",
+      "season": "all",
+      "batch_friendly": true,
+      "default_servings": 1,
+      "prep_time_min": 25,
+      "tags": ["batch_prep", "mexican", "high_protein", "high_fibre"],
+      "ingredients": [
+        {
+          "ingredient_id": "lean_beef_mince_raw",
+          "quantity": 130,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "canned_kidney_beans",
+          "quantity": 100,
+          "unit": "g",
+          "prep_note": "drained and rinsed"
+        },
+        {
+          "ingredient_id": "basmati_rice_dry",
+          "quantity": 55,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "zucchini",
+          "quantity": 80,
+          "unit": "g",
+          "prep_note": "diced"
+        },
+        {
+          "ingredient_id": "red_capsicum",
+          "quantity": 60,
+          "unit": "g",
+          "prep_note": "diced"
+        },
+        {
+          "ingredient_id": "canned_crushed_tomatoes",
+          "quantity": 100,
+          "unit": "g",
+          "display_note": "1/4 can"
+        },
+        {
+          "ingredient_id": "high_protein_greek_yoghurt",
+          "quantity": 40,
+          "unit": "g",
+          "display_note": "approx. 2 tbsp"
+        },
+        {
+          "ingredient_id": "spring_onion",
+          "quantity": 15,
+          "unit": "g",
+          "prep_note": "sliced",
+          "display_note": "1 stalk"
+        },
+        {
+          "ingredient_id": "ground_cumin",
+          "quantity": 2.5,
+          "unit": "g",
+          "display_note": "1 tsp"
+        },
+        {
+          "ingredient_id": "smoked_paprika",
+          "quantity": 2.5,
+          "unit": "g",
+          "display_note": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Cook basmati rice according to packet directions.",
+        "Brown lean beef mince in a large frying pan over medium-high heat with cumin and smoked paprika.",
+        "Add diced zucchini, red capsicum, kidney beans, and crushed tomatoes; simmer for 10 minutes until thickened.",
+        "Portion over rice and top with chilled Greek yoghurt and sliced spring onion when serving."
+      ]
+    },
+    {
+      "id": "mediterranean_tuna_cannellini_pasta_salad",
+      "name": "Mediterranean Tuna, Cannellini Bean & Wholemeal Pasta Salad",
+      "meal_type": "lunch",
+      "season": "summer",
+      "batch_friendly": true,
+      "default_servings": 1,
+      "prep_time_min": 15,
+      "tags": ["batch_prep", "mediterranean", "budget", "high_protein", "no_reheat"],
+      "ingredients": [
+        {
+          "ingredient_id": "canned_tuna_springwater",
+          "quantity": 120,
+          "unit": "g",
+          "prep_note": "drained",
+          "display_note": "1 medium drained can"
+        },
+        {
+          "ingredient_id": "wholemeal_pasta_dry",
+          "quantity": 60,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "canned_cannellini_beans",
+          "quantity": 90,
+          "unit": "g",
+          "prep_note": "drained and rinsed"
+        },
+        {
+          "ingredient_id": "lebanese_cucumber",
+          "quantity": 80,
+          "unit": "g",
+          "prep_note": "diced"
+        },
+        {
+          "ingredient_id": "cherry_tomatoes",
+          "quantity": 80,
+          "unit": "g",
+          "prep_note": "halved"
+        },
+        {
+          "ingredient_id": "baby_spinach",
+          "quantity": 40,
+          "unit": "g",
+          "display_note": "1 handful"
+        },
+        {
+          "ingredient_id": "red_onion",
+          "quantity": 20,
+          "unit": "g",
+          "prep_note": "finely sliced"
+        },
+        {
+          "ingredient_id": "reduced_fat_feta",
+          "quantity": 20,
+          "unit": "g",
+          "prep_note": "crumbled"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 8,
+          "unit": "ml",
+          "display_note": "approx. 1.5 tsp"
+        },
+        {
+          "ingredient_id": "lemon_juice",
+          "quantity": 15,
+          "unit": "ml",
+          "display_note": "1 tbsp"
+        },
+        {
+          "ingredient_id": "dried_oregano",
+          "quantity": 1.5,
+          "unit": "g",
+          "display_note": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Boil wholemeal penne pasta until al dente, drain, and rinse under cold water to cool.",
+        "Combine pasta, drained tuna, cannellini beans, cucumber, cherry tomatoes, baby spinach, and red onion in a large bowl.",
+        "Whisk olive oil, lemon juice, and dried oregano, toss through the salad, and finish with crumbled feta."
+      ]
+    },
+    {
+      "id": "classic_lean_spaghetti_bolognese",
+      "name": "Classic Lean Beef Spaghetti Bolognese",
+      "meal_type": "dinner",
+      "season": "all",
+      "batch_friendly": true,
+      "default_servings": 1,
+      "prep_time_min": 30,
+      "tags": ["family_friendly", "australian_favourite", "budget", "high_protein"],
+      "ingredients": [
+        {
+          "ingredient_id": "lean_beef_mince_raw",
+          "quantity": 150,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "wholemeal_spaghetti_dry",
+          "quantity": 75,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "canned_crushed_tomatoes",
+          "quantity": 160,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "brown_onion",
+          "quantity": 40,
+          "unit": "g",
+          "prep_note": "finely diced"
+        },
+        {
+          "ingredient_id": "carrot",
+          "quantity": 60,
+          "unit": "g",
+          "prep_note": "finely grated"
+        },
+        {
+          "ingredient_id": "zucchini",
+          "quantity": 60,
+          "unit": "g",
+          "prep_note": "finely grated"
+        },
+        {
+          "ingredient_id": "garlic",
+          "quantity": 5,
+          "unit": "g",
+          "prep_note": "crushed",
+          "display_note": "1 clove"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 5,
+          "unit": "ml",
+          "display_note": "1 tsp"
+        },
+        {
+          "ingredient_id": "dried_oregano",
+          "quantity": 1.5,
+          "unit": "g",
+          "display_note": "1 tsp"
+        },
+        {
+          "ingredient_id": "parmesan_cheese",
+          "quantity": 10,
+          "unit": "g",
+          "display_note": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Sauté diced brown onion, garlic, grated carrot, and grated zucchini in olive oil for 4–5 minutes until softened.",
+        "Add lean beef mince and brown well, breaking up any lumps.",
+        "Stir in crushed tomatoes and dried oregano; simmer uncovered for 15–20 minutes until rich.",
+        "Meanwhile, cook wholemeal spaghetti until al dente, drain, and serve topped with bolognese sauce and parmesan."
+      ]
+    },
+    {
+      "id": "chicken_schnitzel_summer_slaw",
+      "name": "Oven-Baked Chicken Schnitzel with Summer Slaw & Baby Potatoes",
+      "meal_type": "dinner",
+      "season": "summer",
+      "batch_friendly": false,
+      "default_servings": 1,
+      "prep_time_min": 30,
+      "tags": ["family_friendly", "australian_favourite", "high_protein"],
+      "ingredients": [
+        {
+          "ingredient_id": "chicken_breast_raw",
+          "quantity": 160,
+          "unit": "g",
+          "prep_note": "butterflied and pounded even"
+        },
+        {
+          "ingredient_id": "panko_breadcrumbs",
+          "quantity": 25,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "eggs_whole",
+          "quantity": 25,
+          "unit": "g",
+          "display_note": "approx. 1/2 egg (1–2 eggs for 3 serves)"
+        },
+        {
+          "ingredient_id": "baby_potatoes",
+          "quantity": 200,
+          "unit": "g",
+          "prep_note": "halved"
+        },
+        {
+          "ingredient_id": "green_cabbage",
+          "quantity": 80,
+          "unit": "g",
+          "prep_note": "finely shredded"
+        },
+        {
+          "ingredient_id": "carrot",
+          "quantity": 50,
+          "unit": "g",
+          "prep_note": "grated"
+        },
+        {
+          "ingredient_id": "spring_onion",
+          "quantity": 15,
+          "unit": "g",
+          "prep_note": "finely sliced",
+          "display_note": "1 stalk"
+        },
+        {
+          "ingredient_id": "high_protein_greek_yoghurt",
+          "quantity": 40,
+          "unit": "g",
+          "display_note": "approx. 2 tbsp"
+        },
+        {
+          "ingredient_id": "lemon_juice",
+          "quantity": 10,
+          "unit": "ml",
+          "display_note": "2 tsp"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 8,
+          "unit": "ml",
+          "display_note": "approx. 1.5 tsp"
+        }
+      ],
+      "instructions": [
+        "Preheat oven to 200 °C fan-forced. Toss halved baby potatoes with half the olive oil and roast for 25 minutes until golden.",
+        "Dip pounded chicken breast into beaten egg, then coat evenly in seasoned panko breadcrumbs.",
+        "Place schnitzel on a lined tray, brush or drizzle with remaining olive oil, and bake for 18–20 minutes until crisp and cooked through.",
+        "Toss shredded cabbage, grated carrot, and spring onion with Greek yoghurt and lemon juice for a crisp summer slaw, and serve alongside the schnitzel and potatoes."
+      ]
+    },
+    {
+      "id": "lean_sausages_mash_summer_greens",
+      "name": "Extra Lean Beef Sausages, Mash & Charred Summer Greens",
+      "meal_type": "dinner",
+      "season": "all",
+      "batch_friendly": false,
+      "default_servings": 1,
+      "prep_time_min": 30,
+      "tags": ["family_friendly", "australian_favourite", "budget"],
+      "ingredients": [
+        {
+          "ingredient_id": "lean_beef_sausages_raw",
+          "quantity": 150,
+          "unit": "g",
+          "display_note": "2 sausages"
+        },
+        {
+          "ingredient_id": "white_potatoes",
+          "quantity": 250,
+          "unit": "g",
+          "prep_note": "peeled and diced"
+        },
+        {
+          "ingredient_id": "reduced_fat_milk",
+          "quantity": 40,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "frozen_green_peas",
+          "quantity": 80,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "zucchini",
+          "quantity": 90,
+          "unit": "g",
+          "prep_note": "sliced lengthways"
+        },
+        {
+          "ingredient_id": "carrot",
+          "quantity": 60,
+          "unit": "g",
+          "prep_note": "sliced"
+        },
+        {
+          "ingredient_id": "brown_onion",
+          "quantity": 40,
+          "unit": "g",
+          "prep_note": "sliced"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 5,
+          "unit": "ml",
+          "display_note": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Boil diced white potatoes in lightly salted water for 15 minutes until tender; drain and mash with warmed reduced-fat milk.",
+        "Cook lean beef sausages on the barbecue or in a frying pan over medium heat for 12–15 minutes, turning frequently until browned and cooked through.",
+        "In the same pan with olive oil, sauté sliced brown onion and zucchini until lightly charred.",
+        "Steam or boil sliced carrot and frozen peas for 4 minutes, then plate alongside the mash and sausages."
+      ]
+    },
+    {
+      "id": "rump_steak_oven_chips_salad",
+      "name": "Grilled Lean Rump Steak, Oven Chips & Summer Garden Salad",
+      "meal_type": "dinner",
+      "season": "summer",
+      "batch_friendly": false,
+      "default_servings": 1,
+      "prep_time_min": 35,
+      "tags": ["family_friendly", "australian_favourite", "occasional_cut", "high_protein"],
+      "ingredients": [
+        {
+          "ingredient_id": "lean_beef_rump_steak_raw",
+          "quantity": 160,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "white_potatoes",
+          "quantity": 240,
+          "unit": "g",
+          "prep_note": "cut into chunky chips"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 8,
+          "unit": "ml",
+          "display_note": "approx. 1.5 tsp"
+        },
+        {
+          "ingredient_id": "baby_spinach",
+          "quantity": 40,
+          "unit": "g",
+          "display_note": "1 handful"
+        },
+        {
+          "ingredient_id": "lebanese_cucumber",
+          "quantity": 70,
+          "unit": "g",
+          "prep_note": "sliced"
+        },
+        {
+          "ingredient_id": "cherry_tomatoes",
+          "quantity": 70,
+          "unit": "g",
+          "prep_note": "halved"
+        },
+        {
+          "ingredient_id": "red_onion",
+          "quantity": 20,
+          "unit": "g",
+          "prep_note": "thinly sliced"
+        },
+        {
+          "ingredient_id": "lemon_juice",
+          "quantity": 10,
+          "unit": "ml",
+          "display_note": "2 tsp"
+        }
+      ],
+      "instructions": [
+        "Preheat oven to 210 °C fan-forced. Toss potato chips with half the olive oil and roast for 30 minutes, turning halfway, until crisp.",
+        "Season rump steak and grill on a hot barbecue or cast-iron pan for 3–4 minutes per side (medium-rare to medium), then rest for 5 minutes before slicing.",
+        "Toss baby spinach, cucumber, cherry tomatoes, and red onion with remaining olive oil and lemon juice, and serve with the steak and oven chips."
+      ]
+    },
+    {
+      "id": "teriyaki_chicken_summer_veg_stir_fry",
+      "name": "Teriyaki Chicken & Summer Veg Rice Bowl",
+      "meal_type": "dinner",
+      "season": "summer",
+      "batch_friendly": true,
+      "default_servings": 1,
+      "prep_time_min": 25,
+      "tags": ["family_friendly", "international", "budget"],
+      "ingredients": [
+        {
+          "ingredient_id": "chicken_thigh_raw",
+          "quantity": 150,
+          "unit": "g",
+          "prep_note": "sliced"
+        },
+        {
+          "ingredient_id": "basmati_rice_dry",
+          "quantity": 75,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "broccoli",
+          "quantity": 90,
+          "unit": "g",
+          "prep_note": "cut into small florets"
+        },
+        {
+          "ingredient_id": "red_capsicum",
+          "quantity": 60,
+          "unit": "g",
+          "prep_note": "sliced"
+        },
+        {
+          "ingredient_id": "carrot",
+          "quantity": 50,
+          "unit": "g",
+          "prep_note": "thinly sliced"
+        },
+        {
+          "ingredient_id": "spring_onion",
+          "quantity": 20,
+          "unit": "g",
+          "prep_note": "sliced"
+        },
+        {
+          "ingredient_id": "garlic",
+          "quantity": 5,
+          "unit": "g",
+          "prep_note": "finely chopped",
+          "display_note": "1 clove"
+        },
+        {
+          "ingredient_id": "reduced_salt_soy_sauce",
+          "quantity": 15,
+          "unit": "ml",
+          "display_note": "1 tbsp"
+        },
+        {
+          "ingredient_id": "honey",
+          "quantity": 10,
+          "unit": "g",
+          "display_note": "approx. 1.5 tsp"
+        },
+        {
+          "ingredient_id": "sesame_oil",
+          "quantity": 3,
+          "unit": "ml",
+          "display_note": "approx. 1/2 tsp"
+        }
+      ],
+      "instructions": [
+        "Cook basmati rice according to packet instructions.",
+        "Whisk reduced-salt soy sauce, honey, and a splash of water in a small bowl.",
+        "Stir-fry sliced chicken thigh in a hot wok or large frying pan for 5–6 minutes until browned, then add garlic, broccoli, carrot, and capsicum for 3–4 minutes until tender-crisp.",
+        "Pour over the teriyaki glaze, toss for 1 minute until glossy, drizzle with sesame oil, and serve over rice topped with spring onion."
+      ]
+    },
+    {
+      "id": "grilled_white_fish_summer_tacos",
+      "name": "Grilled White Fish Tacos with Summer Slaw & Sweet Corn",
+      "meal_type": "dinner",
+      "season": "summer",
+      "batch_friendly": false,
+      "default_servings": 1,
+      "prep_time_min": 20,
+      "tags": ["family_friendly", "international", "mexican", "high_protein"],
+      "ingredients": [
+        {
+          "ingredient_id": "white_fish_fillets_frozen",
+          "quantity": 180,
+          "unit": "g",
+          "prep_note": "thawed and patted dry"
+        },
+        {
+          "ingredient_id": "wholemeal_wraps",
+          "quantity": 90,
+          "unit": "g",
+          "display_note": "2 medium wraps"
+        },
+        {
+          "ingredient_id": "green_cabbage",
+          "quantity": 70,
+          "unit": "g",
+          "prep_note": "finely shredded"
+        },
+        {
+          "ingredient_id": "red_capsicum",
+          "quantity": 40,
+          "unit": "g",
+          "prep_note": "finely diced"
+        },
+        {
+          "ingredient_id": "canned_sweet_corn",
+          "quantity": 50,
+          "unit": "g",
+          "prep_note": "drained"
+        },
+        {
+          "ingredient_id": "cherry_tomatoes",
+          "quantity": 50,
+          "unit": "g",
+          "prep_note": "diced"
+        },
+        {
+          "ingredient_id": "fresh_coriander",
+          "quantity": 10,
+          "unit": "g",
+          "prep_note": "chopped",
+          "display_note": "1 handful"
+        },
+        {
+          "ingredient_id": "high_protein_greek_yoghurt",
+          "quantity": 40,
+          "unit": "g",
+          "display_note": "approx. 2 tbsp"
+        },
+        {
+          "ingredient_id": "lime_juice",
+          "quantity": 15,
+          "unit": "ml",
+          "display_note": "1 tbsp"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 5,
+          "unit": "ml",
+          "display_note": "1 tsp"
+        },
+        {
+          "ingredient_id": "ground_cumin",
+          "quantity": 2,
+          "unit": "g",
+          "display_note": "approx. 3/4 tsp"
+        },
+        {
+          "ingredient_id": "smoked_paprika",
+          "quantity": 2,
+          "unit": "g",
+          "display_note": "approx. 3/4 tsp"
+        }
+      ],
+      "instructions": [
+        "Toss thawed white fish fillets with cumin, smoked paprika, and olive oil.",
+        "Pan-sear or grill fish for 3–4 minutes per side until flaky and cooked through.",
+        "Mix shredded cabbage, capsicum, corn, diced cherry tomatoes, and coriander with half the lime juice; stir remaining lime juice into the Greek yoghurt.",
+        "Warm the wholemeal wraps and assemble with flaked fish, crisp slaw, and lime yoghurt."
+      ]
+    },
+    {
+      "id": "mild_chicken_chickpea_coconut_curry",
+      "name": "Mild Chicken & Chickpea Curry with Basmati Rice",
+      "meal_type": "dinner",
+      "season": "all",
+      "batch_friendly": true,
+      "default_servings": 1,
+      "prep_time_min": 30,
+      "tags": ["family_friendly", "international", "budget", "high_protein"],
+      "ingredients": [
+        {
+          "ingredient_id": "chicken_breast_raw",
+          "quantity": 140,
+          "unit": "g",
+          "prep_note": "diced"
+        },
+        {
+          "ingredient_id": "canned_chickpeas",
+          "quantity": 70,
+          "unit": "g",
+          "prep_note": "drained and rinsed"
+        },
+        {
+          "ingredient_id": "basmati_rice_dry",
+          "quantity": 70,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "light_coconut_milk",
+          "quantity": 80,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "canned_crushed_tomatoes",
+          "quantity": 100,
+          "unit": "g",
+          "display_note": "1/4 can"
+        },
+        {
+          "ingredient_id": "brown_onion",
+          "quantity": 40,
+          "unit": "g",
+          "prep_note": "diced"
+        },
+        {
+          "ingredient_id": "zucchini",
+          "quantity": 70,
+          "unit": "g",
+          "prep_note": "sliced"
+        },
+        {
+          "ingredient_id": "baby_spinach",
+          "quantity": 40,
+          "unit": "g",
+          "display_note": "1 handful"
+        },
+        {
+          "ingredient_id": "garlic",
+          "quantity": 5,
+          "unit": "g",
+          "prep_note": "crushed",
+          "display_note": "1 clove"
+        },
+        {
+          "ingredient_id": "mild_curry_powder",
+          "quantity": 6,
+          "unit": "g",
+          "display_note": "2 tsp"
+        },
+        {
+          "ingredient_id": "extra_virgin_olive_oil",
+          "quantity": 5,
+          "unit": "ml",
+          "display_note": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Cook basmati rice according to packet instructions.",
+        "Sauté diced brown onion and garlic in olive oil for 3 minutes, then stir in mild curry powder for 30 seconds until fragrant.",
+        "Add diced chicken breast and sear for 4 minutes; pour in crushed tomatoes, light coconut milk, chickpeas, and zucchini, and simmer for 12–15 minutes.",
+        "Stir through baby spinach until wilted and serve over steamed basmati rice."
+      ]
+    },
+    {
+      "id": "greek_yoghurt_berries_snack",
+      "name": "High-Protein Greek Yoghurt with Summer Berries",
+      "meal_type": "snack",
+      "season": "summer",
+      "batch_friendly": false,
+      "default_servings": 1,
+      "prep_time_min": 2,
+      "tags": ["quick", "high_protein", "low_fat"],
+      "ingredients": [
+        {
+          "ingredient_id": "high_protein_greek_yoghurt",
+          "quantity": 180,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "frozen_mixed_berries",
+          "quantity": 80,
+          "unit": "g",
+          "display_note": "approx. 1/2 cup"
+        },
+        {
+          "ingredient_id": "honey",
+          "quantity": 5,
+          "unit": "g",
+          "display_note": "approx. 3/4 tsp"
+        }
+      ],
+      "instructions": [
+        "Spoon Greek yoghurt into a bowl, top with thawed or frozen mixed berries, and drizzle with honey."
+      ]
+    },
+    {
+      "id": "cottage_cheese_egg_crispbread",
+      "name": "Cottage Cheese, Boiled Egg & Wholegrain Crispbread",
+      "meal_type": "snack",
+      "season": "all",
+      "batch_friendly": true,
+      "default_servings": 1,
+      "prep_time_min": 5,
+      "tags": ["quick", "high_protein", "savoury"],
+      "ingredients": [
+        {
+          "ingredient_id": "cottage_cheese_low_fat",
+          "quantity": 120,
+          "unit": "g"
+        },
+        {
+          "ingredient_id": "eggs_whole",
+          "quantity": 50,
+          "unit": "g",
+          "prep_note": "hard-boiled and sliced",
+          "display_note": "1 large egg"
+        },
+        {
+          "ingredient_id": "wholegrain_crispbread",
+          "quantity": 30,
+          "unit": "g",
+          "display_note": "3 crispbreads"
+        },
+        {
+          "ingredient_id": "cherry_tomatoes",
+          "quantity": 60,
+          "unit": "g",
+          "prep_note": "halved"
+        }
+      ],
+      "instructions": [
+        "Top wholegrain crispbreads with low-fat cottage cheese, sliced hard-boiled egg, and black pepper.",
+        "Serve with halved cherry tomatoes on the side."
+      ]
+    },
+    {
+      "id": "apple_natural_peanut_butter",
+      "name": "Crisp Apple with Natural Peanut Butter",
+      "meal_type": "snack",
+      "season": "all",
+      "batch_friendly": false,
+      "default_servings": 1,
+      "prep_time_min": 2,
+      "tags": ["quick", "portable", "healthy_fats"],
+      "ingredients": [
+        {
+          "ingredient_id": "apple",
+          "quantity": 150,
+          "unit": "g",
+          "prep_note": "sliced",
+          "display_note": "1 medium apple"
+        },
+        {
+          "ingredient_id": "natural_peanut_butter",
+          "quantity": 20,
+          "unit": "g",
+          "display_note": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Slice the apple and serve with natural peanut butter for dipping."
+      ]
+    },
+    {
+      "id": "banana_whey_recovery_shake",
+      "name": "Banana, Milk & Whey Recovery Shake",
+      "meal_type": "snack",
+      "season": "summer",
+      "batch_friendly": false,
+      "default_servings": 1,
+      "prep_time_min": 3,
+      "tags": ["quick", "high_protein", "post_workout"],
+      "ingredients": [
+        {
+          "ingredient_id": "whey_protein_powder",
+          "quantity": 30,
+          "unit": "g",
+          "display_note": "1 scoop"
+        },
+        {
+          "ingredient_id": "banana",
+          "quantity": 110,
+          "unit": "g",
+          "display_note": "1 medium banana"
+        },
+        {
+          "ingredient_id": "reduced_fat_milk",
+          "quantity": 200,
+          "unit": "ml"
+        },
+        {
+          "ingredient_id": "raw_almonds",
+          "quantity": 10,
+          "unit": "g",
+          "display_note": "approx. 8 almonds"
+        }
+      ],
+      "instructions": [
+        "Blend whey protein powder, banana, and chilled reduced-fat milk with a few ice cubes until smooth.",
+        "Enjoy with the raw almonds on the side (or blended in)."
+      ]
+    }
+  ]
+}

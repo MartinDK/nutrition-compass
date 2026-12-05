@@ -1,0 +1,1136 @@
+{
+  "schema_version": "1.0",
+  "source": "FSANZ Australian Food Composition Database (AFCD) — curated everyday Australian supermarket staples",
+  "ingredients": [
+    {
+      "id": "banana",
+      "name": "Banana",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 92,
+        "protein_g": 1.1,
+        "carbs_g": 20.5,
+        "fat_g": 0.3,
+        "fibre_g": 2.6
+      },
+      "unit_conversions": {
+        "medium_unit_g": 110
+      },
+      "notes": "Raw, peeled edible flesh."
+    },
+    {
+      "id": "nectarine",
+      "name": "Nectarine",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 44,
+        "protein_g": 1.1,
+        "carbs_g": 8.9,
+        "fat_g": 0.3,
+        "fibre_g": 1.7
+      },
+      "unit_conversions": {
+        "medium_unit_g": 140
+      },
+      "notes": "Raw, stone removed. Seasonal Victorian summer stone fruit."
+    },
+    {
+      "id": "apple",
+      "name": "Apple",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 54,
+        "protein_g": 0.3,
+        "carbs_g": 12.1,
+        "fat_g": 0.2,
+        "fibre_g": 2.4
+      },
+      "unit_conversions": {
+        "medium_unit_g": 150
+      },
+      "notes": "Raw, unpeeled, core removed."
+    },
+    {
+      "id": "baby_spinach",
+      "name": "Baby spinach",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 23,
+        "protein_g": 2.9,
+        "carbs_g": 1.1,
+        "fat_g": 0.4,
+        "fibre_g": 2.2
+      },
+      "unit_conversions": {
+        "handful_g": 40
+      },
+      "notes": "Raw leaves."
+    },
+    {
+      "id": "cherry_tomatoes",
+      "name": "Cherry tomatoes",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 20,
+        "protein_g": 1.0,
+        "carbs_g": 3.1,
+        "fat_g": 0.2,
+        "fibre_g": 1.4
+      },
+      "unit_conversions": {
+        "punnet_g": 250
+      },
+      "notes": "Raw, whole."
+    },
+    {
+      "id": "red_capsicum",
+      "name": "Red capsicum",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 29,
+        "protein_g": 1.2,
+        "carbs_g": 4.8,
+        "fat_g": 0.2,
+        "fibre_g": 2.1
+      },
+      "unit_conversions": {
+        "medium_unit_g": 160
+      },
+      "notes": "Raw, seeded edible flesh."
+    },
+    {
+      "id": "lebanese_cucumber",
+      "name": "Lebanese cucumber",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 14,
+        "protein_g": 0.7,
+        "carbs_g": 2.1,
+        "fat_g": 0.1,
+        "fibre_g": 0.8
+      },
+      "unit_conversions": {
+        "medium_unit_g": 140
+      },
+      "notes": "Raw, unpeeled."
+    },
+    {
+      "id": "zucchini",
+      "name": "Zucchini",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 17,
+        "protein_g": 1.2,
+        "carbs_g": 2.1,
+        "fat_g": 0.3,
+        "fibre_g": 1.1
+      },
+      "unit_conversions": {
+        "medium_unit_g": 180
+      },
+      "notes": "Raw, unpeeled."
+    },
+    {
+      "id": "carrot",
+      "name": "Carrot",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 36,
+        "protein_g": 0.8,
+        "carbs_g": 6.5,
+        "fat_g": 0.2,
+        "fibre_g": 3.2
+      },
+      "unit_conversions": {
+        "medium_unit_g": 100
+      },
+      "notes": "Raw, trimmed."
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 32,
+        "protein_g": 3.3,
+        "carbs_g": 2.0,
+        "fat_g": 0.4,
+        "fibre_g": 3.3
+      },
+      "unit_conversions": {
+        "head_g": 300
+      },
+      "notes": "Raw florets and tender stem."
+    },
+    {
+      "id": "green_cabbage",
+      "name": "Green cabbage",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 25,
+        "protein_g": 1.4,
+        "carbs_g": 3.4,
+        "fat_g": 0.2,
+        "fibre_g": 2.5
+      },
+      "unit_conversions": {
+        "cup_shredded_g": 70
+      },
+      "notes": "Raw, shredded."
+    },
+    {
+      "id": "brown_onion",
+      "name": "Brown onion",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 38,
+        "protein_g": 1.2,
+        "carbs_g": 7.2,
+        "fat_g": 0.1,
+        "fibre_g": 1.9
+      },
+      "unit_conversions": {
+        "medium_unit_g": 120
+      },
+      "notes": "Raw, peeled."
+    },
+    {
+      "id": "red_onion",
+      "name": "Red onion",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 39,
+        "protein_g": 1.2,
+        "carbs_g": 7.4,
+        "fat_g": 0.1,
+        "fibre_g": 1.9
+      },
+      "unit_conversions": {
+        "medium_unit_g": 120
+      },
+      "notes": "Raw, peeled."
+    },
+    {
+      "id": "spring_onion",
+      "name": "Spring onion",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 28,
+        "protein_g": 1.8,
+        "carbs_g": 3.8,
+        "fat_g": 0.2,
+        "fibre_g": 2.6
+      },
+      "unit_conversions": {
+        "stalk_g": 15
+      },
+      "notes": "Raw, trimmed green and white parts."
+    },
+    {
+      "id": "garlic",
+      "name": "Garlic",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 138,
+        "protein_g": 6.4,
+        "carbs_g": 26.0,
+        "fat_g": 0.5,
+        "fibre_g": 2.1
+      },
+      "unit_conversions": {
+        "clove_g": 5
+      },
+      "notes": "Raw, peeled cloves."
+    },
+    {
+      "id": "fresh_coriander",
+      "name": "Fresh coriander",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 23,
+        "protein_g": 2.1,
+        "carbs_g": 0.9,
+        "fat_g": 0.5,
+        "fibre_g": 2.8
+      },
+      "unit_conversions": {
+        "handful_g": 10
+      },
+      "notes": "Raw leaves and tender stems."
+    },
+    {
+      "id": "baby_potatoes",
+      "name": "Baby potatoes",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 72,
+        "protein_g": 2.0,
+        "carbs_g": 14.5,
+        "fat_g": 0.1,
+        "fibre_g": 2.1
+      },
+      "notes": "Raw, washed, unpeeled."
+    },
+    {
+      "id": "white_potatoes",
+      "name": "White potatoes",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 74,
+        "protein_g": 2.1,
+        "carbs_g": 15.0,
+        "fat_g": 0.1,
+        "fibre_g": 1.9
+      },
+      "unit_conversions": {
+        "medium_unit_g": 160
+      },
+      "notes": "Raw, washed or brushed."
+    },
+    {
+      "id": "lemon_juice",
+      "name": "Lemon juice",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "ml",
+      "density_g_per_ml": 1.03,
+      "per_100g": {
+        "kcal": 23,
+        "protein_g": 0.4,
+        "carbs_g": 5.2,
+        "fat_g": 0.1,
+        "fibre_g": 0.3
+      },
+      "unit_conversions": {
+        "tbsp_ml": 15,
+        "half_lemon_ml": 15
+      },
+      "notes": "Freshly squeezed or pure bottled lemon juice."
+    },
+    {
+      "id": "lime_juice",
+      "name": "Lime juice",
+      "category": "produce",
+      "shopping_category": "Produce",
+      "default_unit": "ml",
+      "density_g_per_ml": 1.03,
+      "per_100g": {
+        "kcal": 24,
+        "protein_g": 0.4,
+        "carbs_g": 5.5,
+        "fat_g": 0.1,
+        "fibre_g": 0.4
+      },
+      "unit_conversions": {
+        "tbsp_ml": 15,
+        "half_lime_ml": 15
+      },
+      "notes": "Freshly squeezed or pure bottled lime juice."
+    },
+    {
+      "id": "chicken_breast_raw",
+      "name": "Chicken breast fillet (raw)",
+      "category": "protein",
+      "shopping_category": "Meat & Poultry",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 110,
+        "protein_g": 22.5,
+        "carbs_g": 0.0,
+        "fat_g": 2.2,
+        "fibre_g": 0.0
+      },
+      "notes": "Skinless, trimmed, raw weight."
+    },
+    {
+      "id": "chicken_thigh_raw",
+      "name": "Chicken thigh fillet (raw)",
+      "category": "protein",
+      "shopping_category": "Meat & Poultry",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 128,
+        "protein_g": 19.6,
+        "carbs_g": 0.0,
+        "fat_g": 5.5,
+        "fibre_g": 0.0
+      },
+      "notes": "Skinless, trimmed, raw weight."
+    },
+    {
+      "id": "lean_beef_mince_raw",
+      "name": "Lean beef mince (raw)",
+      "category": "protein",
+      "shopping_category": "Meat & Poultry",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 134,
+        "protein_g": 21.8,
+        "carbs_g": 0.0,
+        "fat_g": 5.2,
+        "fibre_g": 0.0
+      },
+      "notes": "Extra lean (~5% fat), raw weight."
+    },
+    {
+      "id": "lean_beef_rump_steak_raw",
+      "name": "Lean beef rump steak (raw)",
+      "category": "protein",
+      "shopping_category": "Meat & Poultry",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 132,
+        "protein_g": 22.6,
+        "carbs_g": 0.0,
+        "fat_g": 4.6,
+        "fibre_g": 0.0
+      },
+      "notes": "Separable fat trimmed, raw weight. Keep occasional for budget."
+    },
+    {
+      "id": "lean_beef_sausages_raw",
+      "name": "Extra lean beef sausages (raw)",
+      "category": "protein",
+      "shopping_category": "Meat & Poultry",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 178,
+        "protein_g": 15.5,
+        "carbs_g": 6.5,
+        "fat_g": 9.8,
+        "fibre_g": 0.8
+      },
+      "unit_conversions": {
+        "sausage_g": 75
+      },
+      "notes": "Supermarket extra-lean beef sausages (~10% fat), raw weight."
+    },
+    {
+      "id": "high_protein_greek_yoghurt",
+      "name": "High-protein plain Greek yoghurt",
+      "category": "dairy_and_alternatives",
+      "shopping_category": "Dairy & Eggs",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 61,
+        "protein_g": 10.0,
+        "carbs_g": 4.0,
+        "fat_g": 0.5,
+        "fibre_g": 0.0
+      },
+      "notes": "Unsweetened low-fat strained Greek yoghurt (e.g. Chobani Fit / YoPRO plain)."
+    },
+    {
+      "id": "cottage_cheese_low_fat",
+      "name": "Low-fat cottage cheese",
+      "category": "dairy_and_alternatives",
+      "shopping_category": "Dairy & Eggs",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 86,
+        "protein_g": 12.4,
+        "carbs_g": 3.6,
+        "fat_g": 2.3,
+        "fibre_g": 0.0
+      },
+      "notes": "Standard Australian supermarket low-fat cottage cheese."
+    },
+    {
+      "id": "reduced_fat_milk",
+      "name": "Reduced-fat milk",
+      "category": "dairy_and_alternatives",
+      "shopping_category": "Dairy & Eggs",
+      "default_unit": "ml",
+      "density_g_per_ml": 1.03,
+      "per_100g": {
+        "kcal": 47,
+        "protein_g": 3.6,
+        "carbs_g": 5.0,
+        "fat_g": 1.4,
+        "fibre_g": 0.0
+      },
+      "unit_conversions": {
+        "cup_ml": 250
+      },
+      "notes": "Lite cow's milk (~1.4% fat)."
+    },
+    {
+      "id": "eggs_whole",
+      "name": "Free-range eggs",
+      "category": "protein",
+      "shopping_category": "Dairy & Eggs",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 143,
+        "protein_g": 12.6,
+        "carbs_g": 0.7,
+        "fat_g": 9.9,
+        "fibre_g": 0.0
+      },
+      "unit_conversions": {
+        "large_egg_g": 50
+      },
+      "notes": "Raw edible portion (~50 g per 700 g-carton large Australian egg)."
+    },
+    {
+      "id": "reduced_fat_feta",
+      "name": "Reduced-fat feta cheese",
+      "category": "dairy_and_alternatives",
+      "shopping_category": "Dairy & Eggs",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 215,
+        "protein_g": 19.5,
+        "carbs_g": 1.5,
+        "fat_g": 14.5,
+        "fibre_g": 0.0
+      },
+      "notes": "Australian reduced-fat cow's milk feta."
+    },
+    {
+      "id": "parmesan_cheese",
+      "name": "Parmesan cheese",
+      "category": "dairy_and_alternatives",
+      "shopping_category": "Dairy & Eggs",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 402,
+        "protein_g": 35.8,
+        "carbs_g": 0.8,
+        "fat_g": 28.4,
+        "fibre_g": 0.0
+      },
+      "unit_conversions": {
+        "tbsp_g": 10
+      },
+      "notes": "Finely grated hard parmesan."
+    },
+    {
+      "id": "rolled_oats",
+      "name": "Rolled oats (dry)",
+      "category": "grains_and_legumes",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 374,
+        "protein_g": 13.0,
+        "carbs_g": 58.0,
+        "fat_g": 7.5,
+        "fibre_g": 10.0
+      },
+      "unit_conversions": {
+        "cup_g": 90
+      },
+      "notes": "Dry, uncooked traditional rolled oats."
+    },
+    {
+      "id": "brown_rice_dry",
+      "name": "Brown rice (dry)",
+      "category": "grains_and_legumes",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 362,
+        "protein_g": 7.5,
+        "carbs_g": 73.0,
+        "fat_g": 2.7,
+        "fibre_g": 3.5
+      },
+      "unit_conversions": {
+        "cup_g": 190
+      },
+      "notes": "Dry, uncooked long-grain brown rice."
+    },
+    {
+      "id": "basmati_rice_dry",
+      "name": "White basmati rice (dry)",
+      "category": "grains_and_legumes",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 355,
+        "protein_g": 8.2,
+        "carbs_g": 77.5,
+        "fat_g": 0.8,
+        "fibre_g": 1.4
+      },
+      "unit_conversions": {
+        "cup_g": 190
+      },
+      "notes": "Dry, uncooked basmati rice."
+    },
+    {
+      "id": "quinoa_dry",
+      "name": "Quinoa (dry)",
+      "category": "grains_and_legumes",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 368,
+        "protein_g": 14.1,
+        "carbs_g": 57.2,
+        "fat_g": 6.1,
+        "fibre_g": 7.0
+      },
+      "unit_conversions": {
+        "cup_g": 170
+      },
+      "notes": "Dry, uncooked white or tri-colour quinoa."
+    },
+    {
+      "id": "wholemeal_spaghetti_dry",
+      "name": "Wholemeal spaghetti (dry)",
+      "category": "grains_and_legumes",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 346,
+        "protein_g": 13.0,
+        "carbs_g": 63.0,
+        "fat_g": 2.5,
+        "fibre_g": 9.5
+      },
+      "notes": "Dry, uncooked weight."
+    },
+    {
+      "id": "wholemeal_pasta_dry",
+      "name": "Wholemeal penne pasta (dry)",
+      "category": "grains_and_legumes",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 346,
+        "protein_g": 13.0,
+        "carbs_g": 63.0,
+        "fat_g": 2.5,
+        "fibre_g": 9.5
+      },
+      "notes": "Dry, uncooked weight."
+    },
+    {
+      "id": "panko_breadcrumbs",
+      "name": "Panko breadcrumbs",
+      "category": "grains_and_legumes",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 376,
+        "protein_g": 11.5,
+        "carbs_g": 74.0,
+        "fat_g": 2.2,
+        "fibre_g": 3.5
+      },
+      "unit_conversions": {
+        "cup_g": 60
+      },
+      "notes": "Dry Japanese-style breadcrumbs."
+    },
+    {
+      "id": "chia_seeds",
+      "name": "Chia seeds",
+      "category": "fats_and_oils",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 468,
+        "protein_g": 16.5,
+        "carbs_g": 7.7,
+        "fat_g": 30.7,
+        "fibre_g": 34.4
+      },
+      "unit_conversions": {
+        "tbsp_g": 12
+      },
+      "notes": "Whole black or white chia seeds."
+    },
+    {
+      "id": "raw_almonds",
+      "name": "Raw almonds",
+      "category": "fats_and_oils",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 598,
+        "protein_g": 21.2,
+        "carbs_g": 7.5,
+        "fat_g": 50.6,
+        "fibre_g": 11.8
+      },
+      "unit_conversions": {
+        "small_handful_g": 15
+      },
+      "notes": "Unsalted natural almonds."
+    },
+    {
+      "id": "natural_peanut_butter",
+      "name": "Natural smooth peanut butter",
+      "category": "fats_and_oils",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 605,
+        "protein_g": 25.5,
+        "carbs_g": 10.0,
+        "fat_g": 50.0,
+        "fibre_g": 8.0
+      },
+      "unit_conversions": {
+        "tbsp_g": 20
+      },
+      "notes": "100% roasted peanuts, no added sugar or oil."
+    },
+    {
+      "id": "whey_protein_powder",
+      "name": "Whey protein powder",
+      "category": "protein",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 392,
+        "protein_g": 78.0,
+        "carbs_g": 8.0,
+        "fat_g": 5.5,
+        "fibre_g": 0.0
+      },
+      "unit_conversions": {
+        "scoop_g": 30
+      },
+      "notes": "Vanilla or unflavoured whey protein concentrate."
+    },
+    {
+      "id": "wholegrain_crispbread",
+      "name": "Wholegrain crispbread",
+      "category": "grains_and_legumes",
+      "shopping_category": "Pantry & Grains",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 360,
+        "protein_g": 10.5,
+        "carbs_g": 62.0,
+        "fat_g": 4.5,
+        "fibre_g": 12.5
+      },
+      "unit_conversions": {
+        "crispbread_g": 10
+      },
+      "notes": "Ryvita or Vita-Weat style wholegrain crispbread."
+    },
+    {
+      "id": "canned_black_beans",
+      "name": "Canned black beans",
+      "category": "grains_and_legumes",
+      "shopping_category": "Canned & Legumes",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 112,
+        "protein_g": 7.4,
+        "carbs_g": 14.5,
+        "fat_g": 0.6,
+        "fibre_g": 7.5
+      },
+      "unit_conversions": {
+        "can_drained_g": 240
+      },
+      "notes": "Drained and rinsed weight from a standard 400 g can."
+    },
+    {
+      "id": "canned_chickpeas",
+      "name": "Canned chickpeas",
+      "category": "grains_and_legumes",
+      "shopping_category": "Canned & Legumes",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 126,
+        "protein_g": 6.8,
+        "carbs_g": 16.5,
+        "fat_g": 2.1,
+        "fibre_g": 6.0
+      },
+      "unit_conversions": {
+        "can_drained_g": 240
+      },
+      "notes": "Drained and rinsed weight from a standard 400 g can."
+    },
+    {
+      "id": "canned_kidney_beans",
+      "name": "Canned red kidney beans",
+      "category": "grains_and_legumes",
+      "shopping_category": "Canned & Legumes",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 108,
+        "protein_g": 7.5,
+        "carbs_g": 14.0,
+        "fat_g": 0.5,
+        "fibre_g": 7.0
+      },
+      "unit_conversions": {
+        "can_drained_g": 240
+      },
+      "notes": "Drained and rinsed weight from a standard 400 g can."
+    },
+    {
+      "id": "canned_cannellini_beans",
+      "name": "Canned cannellini beans",
+      "category": "grains_and_legumes",
+      "shopping_category": "Canned & Legumes",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 106,
+        "protein_g": 7.2,
+        "carbs_g": 14.2,
+        "fat_g": 0.5,
+        "fibre_g": 6.2
+      },
+      "unit_conversions": {
+        "can_drained_g": 240
+      },
+      "notes": "Drained and rinsed weight from a standard 400 g can."
+    },
+    {
+      "id": "canned_sweet_corn",
+      "name": "Canned sweet corn kernels",
+      "category": "produce",
+      "shopping_category": "Canned & Legumes",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 86,
+        "protein_g": 2.9,
+        "carbs_g": 15.2,
+        "fat_g": 1.1,
+        "fibre_g": 2.6
+      },
+      "unit_conversions": {
+        "can_drained_g": 300
+      },
+      "notes": "No added salt, drained weight."
+    },
+    {
+      "id": "canned_crushed_tomatoes",
+      "name": "Canned crushed tomatoes",
+      "category": "pantry",
+      "shopping_category": "Canned & Legumes",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 25,
+        "protein_g": 1.3,
+        "carbs_g": 3.8,
+        "fat_g": 0.2,
+        "fibre_g": 1.4
+      },
+      "unit_conversions": {
+        "can_g": 400
+      },
+      "notes": "Standard 400 g Australian supermarket can, no added sugar."
+    },
+    {
+      "id": "canned_tuna_springwater",
+      "name": "Canned tuna in springwater",
+      "category": "protein",
+      "shopping_category": "Canned & Legumes",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 111,
+        "protein_g": 25.0,
+        "carbs_g": 0.0,
+        "fat_g": 1.2,
+        "fibre_g": 0.0
+      },
+      "unit_conversions": {
+        "can_drained_g": 120
+      },
+      "notes": "Drained weight."
+    },
+    {
+      "id": "light_coconut_milk",
+      "name": "Light coconut milk",
+      "category": "pantry",
+      "shopping_category": "Canned & Legumes",
+      "default_unit": "ml",
+      "density_g_per_ml": 1.0,
+      "per_100g": {
+        "kcal": 78,
+        "protein_g": 0.8,
+        "carbs_g": 2.5,
+        "fat_g": 7.2,
+        "fibre_g": 0.0
+      },
+      "unit_conversions": {
+        "can_ml": 400
+      },
+      "notes": "Reduced-fat canned coconut milk (~7% fat)."
+    },
+    {
+      "id": "wholemeal_bread",
+      "name": "Wholemeal sandwich bread",
+      "category": "grains_and_legumes",
+      "shopping_category": "Bakery",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 245,
+        "protein_g": 9.8,
+        "carbs_g": 41.5,
+        "fat_g": 2.5,
+        "fibre_g": 6.8
+      },
+      "unit_conversions": {
+        "slice_g": 38
+      },
+      "notes": "Everyday supermarket wholemeal sliced loaf."
+    },
+    {
+      "id": "wholemeal_wraps",
+      "name": "Wholemeal wraps",
+      "category": "grains_and_legumes",
+      "shopping_category": "Bakery",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 288,
+        "protein_g": 9.0,
+        "carbs_g": 47.0,
+        "fat_g": 5.5,
+        "fibre_g": 6.5
+      },
+      "unit_conversions": {
+        "wrap_g": 45
+      },
+      "notes": "Medium wholemeal tortilla wraps."
+    },
+    {
+      "id": "white_fish_fillets_frozen",
+      "name": "Frozen white fish fillets (raw)",
+      "category": "protein",
+      "shopping_category": "Frozen",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 86,
+        "protein_g": 17.8,
+        "carbs_g": 0.0,
+        "fat_g": 1.6,
+        "fibre_g": 0.0
+      },
+      "notes": "Affordable skinless white fish such as hoki or basa, thawed raw weight."
+    },
+    {
+      "id": "frozen_mixed_berries",
+      "name": "Frozen mixed berries",
+      "category": "produce",
+      "shopping_category": "Frozen",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 46,
+        "protein_g": 0.9,
+        "carbs_g": 7.8,
+        "fat_g": 0.4,
+        "fibre_g": 3.8
+      },
+      "unit_conversions": {
+        "cup_g": 140
+      },
+      "notes": "Unsweetened blueberries, raspberries, and blackberries."
+    },
+    {
+      "id": "frozen_green_peas",
+      "name": "Frozen green peas",
+      "category": "produce",
+      "shopping_category": "Frozen",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 76,
+        "protein_g": 5.4,
+        "carbs_g": 9.6,
+        "fat_g": 0.4,
+        "fibre_g": 5.5
+      },
+      "unit_conversions": {
+        "cup_g": 145
+      },
+      "notes": "Frozen weight before steaming or boiling."
+    },
+    {
+      "id": "extra_virgin_olive_oil",
+      "name": "Extra virgin olive oil",
+      "category": "fats_and_oils",
+      "shopping_category": "Condiments & Spices",
+      "default_unit": "ml",
+      "density_g_per_ml": 0.92,
+      "per_100g": {
+        "kcal": 884,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 100.0,
+        "fibre_g": 0.0
+      },
+      "unit_conversions": {
+        "tsp_ml": 5,
+        "tbsp_ml": 15
+      },
+      "notes": "Australian extra virgin olive oil."
+    },
+    {
+      "id": "sesame_oil",
+      "name": "Toasted sesame oil",
+      "category": "fats_and_oils",
+      "shopping_category": "Condiments & Spices",
+      "default_unit": "ml",
+      "density_g_per_ml": 0.92,
+      "per_100g": {
+        "kcal": 884,
+        "protein_g": 0.0,
+        "carbs_g": 0.0,
+        "fat_g": 100.0,
+        "fibre_g": 0.0
+      },
+      "unit_conversions": {
+        "tsp_ml": 5
+      },
+      "notes": "For finishing stir-fries."
+    },
+    {
+      "id": "reduced_salt_soy_sauce",
+      "name": "Reduced-salt soy sauce",
+      "category": "pantry",
+      "shopping_category": "Condiments & Spices",
+      "default_unit": "ml",
+      "density_g_per_ml": 1.15,
+      "per_100g": {
+        "kcal": 55,
+        "protein_g": 7.5,
+        "carbs_g": 5.5,
+        "fat_g": 0.0,
+        "fibre_g": 0.5
+      },
+      "unit_conversions": {
+        "tbsp_ml": 15
+      },
+      "notes": "Naturally brewed reduced-salt soy sauce."
+    },
+    {
+      "id": "honey",
+      "name": "Australian honey",
+      "category": "pantry",
+      "shopping_category": "Condiments & Spices",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 318,
+        "protein_g": 0.3,
+        "carbs_g": 79.5,
+        "fat_g": 0.0,
+        "fibre_g": 0.0
+      },
+      "unit_conversions": {
+        "tsp_g": 7,
+        "tbsp_g": 21
+      },
+      "notes": "Pure Australian honey."
+    },
+    {
+      "id": "ground_cumin",
+      "name": "Ground cumin",
+      "category": "herbs_and_spices",
+      "shopping_category": "Condiments & Spices",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 375,
+        "protein_g": 17.8,
+        "carbs_g": 33.7,
+        "fat_g": 22.3,
+        "fibre_g": 10.5
+      },
+      "unit_conversions": {
+        "tsp_g": 2.5
+      },
+      "notes": "Dried ground spice."
+    },
+    {
+      "id": "smoked_paprika",
+      "name": "Smoked paprika",
+      "category": "herbs_and_spices",
+      "shopping_category": "Condiments & Spices",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 282,
+        "protein_g": 14.1,
+        "carbs_g": 19.0,
+        "fat_g": 12.9,
+        "fibre_g": 34.9
+      },
+      "unit_conversions": {
+        "tsp_g": 2.5
+      },
+      "notes": "Dried ground spice."
+    },
+    {
+      "id": "dried_oregano",
+      "name": "Dried oregano",
+      "category": "herbs_and_spices",
+      "shopping_category": "Condiments & Spices",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 265,
+        "protein_g": 9.0,
+        "carbs_g": 26.4,
+        "fat_g": 4.3,
+        "fibre_g": 42.5
+      },
+      "unit_conversions": {
+        "tsp_g": 1.5
+      },
+      "notes": "Dried herb."
+    },
+    {
+      "id": "mild_curry_powder",
+      "name": "Mild curry powder",
+      "category": "herbs_and_spices",
+      "shopping_category": "Condiments & Spices",
+      "default_unit": "g",
+      "per_100g": {
+        "kcal": 325,
+        "protein_g": 14.3,
+        "carbs_g": 25.0,
+        "fat_g": 14.0,
+        "fibre_g": 33.2
+      },
+      "unit_conversions": {
+        "tsp_g": 3
+      },
+      "notes": "Everyday Australian mild curry powder (e.g. Keen's)."
+    }
+  ]
+}
