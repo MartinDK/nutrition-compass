@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "week_start_date": "2026-12-07",
-  "notes": "Victorian summer budget-conscious weekly plan: repeatable weekday overnight oats and weekend eggs on toast, three batch-prepped lunches (Mediterranean quinoa, tuna pasta salad, and Mexican chicken bowls), and seven family-friendly dinners scaled for 3 with seafood and steak well spaced across the week.",
+  "notes": "Victorian summer budget-conscious weekly plan: repeatable weekday overnight oats and weekend eggs on toast, three batch-prepped lunches (smoky beef burrito bowls, tuna pasta salad, and Mexican chicken bowls), and family-friendly dinners scaled for 3 with seafood and steak well spaced across the week.",
   "days": [
     {
       "date": "2026-12-07",
@@ -16,7 +16,7 @@
         },
         {
           "slot": "lunch",
-          "meal_id": "mediterranean_chicken_chickpea_quinoa_bowl",
+          "meal_id": "smoky_beef_kidney_bean_burrito_bowl",
           "personal_servings": 1,
           "household_multiplier": 3,
           "is_leftover": false
@@ -31,8 +31,8 @@
         {
           "slot": "snack",
           "meal_id": "apple_natural_peanut_butter",
-          "personal_servings": 1,
-          "household_multiplier": 1,
+          "personal_servings": 1.5,
+          "household_multiplier": 1.5,
           "is_leftover": false
         }
       ]
@@ -50,7 +50,7 @@
         },
         {
           "slot": "lunch",
-          "meal_id": "mediterranean_chicken_chickpea_quinoa_bowl",
+          "meal_id": "smoky_beef_kidney_bean_burrito_bowl",
           "personal_servings": 1,
           "household_multiplier": 0,
           "is_leftover": true
@@ -65,8 +65,8 @@
         {
           "slot": "snack",
           "meal_id": "apple_natural_peanut_butter",
-          "personal_servings": 1,
-          "household_multiplier": 1,
+          "personal_servings": 1.5,
+          "household_multiplier": 1.5,
           "is_leftover": false
         }
       ]
@@ -84,7 +84,7 @@
         },
         {
           "slot": "lunch",
-          "meal_id": "mediterranean_chicken_chickpea_quinoa_bowl",
+          "meal_id": "smoky_beef_kidney_bean_burrito_bowl",
           "personal_servings": 1,
           "household_multiplier": 0,
           "is_leftover": true
@@ -99,8 +99,8 @@
         {
           "slot": "snack",
           "meal_id": "apple_natural_peanut_butter",
-          "personal_servings": 1,
-          "household_multiplier": 1,
+          "personal_servings": 1.75,
+          "household_multiplier": 1.75,
           "is_leftover": false
         }
       ]
@@ -159,7 +159,7 @@
         },
         {
           "slot": "dinner",
-          "meal_id": "lean_sausages_mash_summer_greens",
+          "meal_id": "classic_lean_spaghetti_bolognese",
           "personal_servings": 1,
           "household_multiplier": 3,
           "is_leftover": false

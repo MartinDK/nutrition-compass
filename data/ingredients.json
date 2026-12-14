@@ -424,24 +424,6 @@
       "notes": "Separable fat trimmed, raw weight. Keep occasional for budget."
     },
     {
-      "id": "lean_beef_sausages_raw",
-      "name": "Extra lean beef sausages (raw)",
-      "category": "protein",
-      "shopping_category": "Meat & Poultry",
-      "default_unit": "g",
-      "per_100g": {
-        "kcal": 178,
-        "protein_g": 15.5,
-        "carbs_g": 6.5,
-        "fat_g": 9.8,
-        "fibre_g": 0.8
-      },
-      "unit_conversions": {
-        "sausage_g": 75
-      },
-      "notes": "Supermarket extra-lean beef sausages (~10% fat), raw weight."
-    },
-    {
       "id": "high_protein_greek_yoghurt",
       "name": "High-protein plain Greek yoghurt",
       "category": "dairy_and_alternatives",
@@ -594,24 +576,6 @@
         "cup_g": 190
       },
       "notes": "Dry, uncooked basmati rice."
-    },
-    {
-      "id": "quinoa_dry",
-      "name": "Quinoa (dry)",
-      "category": "grains_and_legumes",
-      "shopping_category": "Pantry & Grains",
-      "default_unit": "g",
-      "per_100g": {
-        "kcal": 368,
-        "protein_g": 14.1,
-        "carbs_g": 57.2,
-        "fat_g": 6.1,
-        "fibre_g": 7.0
-      },
-      "unit_conversions": {
-        "cup_g": 170
-      },
-      "notes": "Dry, uncooked white or tri-colour quinoa."
     },
     {
       "id": "wholemeal_spaghetti_dry",
@@ -964,24 +928,6 @@
         "cup_g": 140
       },
       "notes": "Unsweetened blueberries, raspberries, and blackberries."
-    },
-    {
-      "id": "frozen_green_peas",
-      "name": "Frozen green peas",
-      "category": "produce",
-      "shopping_category": "Frozen",
-      "default_unit": "g",
-      "per_100g": {
-        "kcal": 76,
-        "protein_g": 5.4,
-        "carbs_g": 9.6,
-        "fat_g": 0.4,
-        "fibre_g": 5.5
-      },
-      "unit_conversions": {
-        "cup_g": 145
-      },
-      "notes": "Frozen weight before steaming or boiling."
     },
     {
       "id": "extra_virgin_olive_oil",
