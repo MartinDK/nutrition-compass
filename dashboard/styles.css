@@ -11,6 +11,9 @@
   --accent-tint: rgba(82, 196, 166, 0.08);
   --warning: #e0a458;
   --warning-tint: rgba(224, 164, 88, 0.09);
+  --remove-box-border: #8ea09a;
+  --remove-box-bg: #182522;
+  --remove-box-check: #0d1312;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --max-width: 1040px;
 }
@@ -26,6 +29,9 @@
   --accent-tint: rgba(15, 118, 110, 0.08);
   --warning: #b36b15;
   --warning-tint: rgba(179, 107, 21, 0.08);
+  --remove-box-border: #52645e;
+  --remove-box-bg: #e5eeea;
+  --remove-box-check: #0d1312;
 }
 
 *,
@@ -1049,33 +1055,60 @@ button {
 .library-remove-checkbox {
   appearance: none;
   -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
   margin: 0;
-  border: 1px solid var(--border);
-  background-color: transparent;
-  display: grid;
-  place-content: center;
+  padding: 0;
+  border: 2px solid var(--remove-box-border);
+  border-radius: 0;
+  background-color: var(--remove-box-bg);
   cursor: pointer;
-  transition: border-color 0.12s ease, background-color 0.12s ease;
+  transition: border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
 }
 
-.library-remove-label:hover .library-remove-checkbox {
-  border-color: var(--warning);
-}
-
-.library-remove-checkbox:checked {
+.library-remove-label:hover .library-remove-checkbox:not(:checked),
+.library-remove-checkbox:not(:checked):hover,
+.library-remove-checkbox:not(:checked):focus-visible {
   border-color: var(--warning);
   background-color: var(--warning-tint);
 }
 
+.library-remove-checkbox:focus-visible {
+  outline: 2px solid var(--warning);
+  outline-offset: 2px;
+}
+
+.library-remove-checkbox:checked {
+  border-color: var(--warning);
+  background-color: var(--warning);
+}
+
+.library-remove-label:hover .library-remove-checkbox:checked,
+.library-remove-checkbox:checked:hover {
+  border-color: var(--warning);
+  background-color: var(--warning);
+  box-shadow: 0 0 0 2px var(--warning-tint);
+}
+
 .library-remove-checkbox:checked::after {
-  content: "×";
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 10px;
+  border-right: 2px solid var(--remove-box-check);
+  border-bottom: 2px solid var(--remove-box-check);
+  transform: translate(-50%, -68%) rotate(45deg);
+  pointer-events: none;
+}
+
+.meal-row-item.is-queued-removal .library-remove-label {
   color: var(--warning);
-  font-weight: 700;
-  font-size: 14px;
-  line-height: 1;
 }
 
 .meal-row-item.is-expanded > .library-row-bar {
@@ -1474,7 +1507,7 @@ button {
 
   .meal-row-trigger--library .meal-slot {
     min-height: 28px;
-    padding-right: 96px;
+    padding-right: 104px;
   }
 
   .library-remove-label {
@@ -1482,8 +1515,9 @@ button {
     top: 2px;
     right: 0;
     width: auto;
-    min-height: 42px;
-    padding: 4px 6px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 8px;
   }
 
   .library-remove-text {
