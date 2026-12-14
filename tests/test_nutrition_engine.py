@@ -393,6 +393,109 @@ class TestMacroCalculations(unittest.TestCase):
         grams = engine.quantity_to_grams(200, "ml", ingredients_by_id["milk"])
         self.assertAlmostEqual(grams, 200.0, places=6)
 
+    def test_ingredient_per_serving_macros_with_grams_and_liquid_density(self) -> None:
+        breakdown = engine.calculate_meal_ingredients(
+            self.meals_by_id["protein_oats"], self.ingredients_by_id
+        )
+        by_id = {item["ingredient_id"]: item for item in breakdown}
+
+        self.assertEqual(
+            by_id["oats"],
+            {
+                "ingredient_id": "oats",
+                "name": "Rolled oats",
+                "quantity": 100,
+                "unit": "g",
+                "kcal": 400.0,
+                "protein_g": 15.0,
+                "carbs_g": 60.0,
+                "fat_g": 8.0,
+                "fibre_g": 10.0,
+            },
+        )
+        # milk: 200 ml * 1.03 = 206 g -> kcal=103.0, protein=8.24->8.2, carbs=10.3, fat=3.09->3.1, fibre=0.0
+        self.assertEqual(
+            by_id["milk"],
+            {
+                "ingredient_id": "milk",
+                "name": "Reduced-fat milk",
+                "quantity": 200,
+                "unit": "ml",
+                "kcal": 103.0,
+                "protein_g": 8.2,
+                "carbs_g": 10.3,
+                "fat_g": 3.1,
+                "fibre_g": 0.0,
+            },
+        )
+        self.assertEqual(
+            by_id["whey"],
+            {
+                "ingredient_id": "whey",
+                "name": "Whey protein powder",
+                "quantity": 40,
+                "unit": "g",
+                "kcal": 160.0,
+                "protein_g": 32.0,
+                "carbs_g": 3.2,
+                "fat_g": 2.0,
+                "fibre_g": 0.0,
+            },
+        )
+
+    def test_ingredient_per_serving_macros_divides_by_default_servings_and_liquid_density(self) -> None:
+        # chicken_rice_bowl has default_servings = 2 and olive_oil in ml (density 0.92).
+        recipe_breakdown = engine.calculate_meal_ingredients(
+            self.meals_by_id["chicken_rice_bowl"],
+            self.ingredients_by_id,
+            per_serving_quantity=False,
+        )
+        recipe_by_id = {item["ingredient_id"]: item for item in recipe_breakdown}
+
+        self.assertEqual(recipe_by_id["chicken"]["quantity"], 400)
+        self.assertEqual(recipe_by_id["chicken"]["unit"], "g")
+        self.assertEqual(recipe_by_id["chicken"]["kcal"], 220.0)
+        self.assertEqual(recipe_by_id["chicken"]["protein_g"], 46.0)
+        self.assertEqual(recipe_by_id["chicken"]["carbs_g"], 0.0)
+        self.assertEqual(recipe_by_id["chicken"]["fat_g"], 4.0)
+        self.assertEqual(recipe_by_id["chicken"]["fibre_g"], 0.0)
+
+        # olive_oil: 20 ml * 0.92 = 18.4 g total -> 9.2 g per serving
+        # kcal = 884 * 0.092 = 81.328 -> 81.3, fat = 100 * 0.092 = 9.2
+        self.assertEqual(recipe_by_id["olive_oil"]["quantity"], 20)
+        self.assertEqual(recipe_by_id["olive_oil"]["unit"], "ml")
+        self.assertEqual(recipe_by_id["olive_oil"]["kcal"], 81.3)
+        self.assertEqual(recipe_by_id["olive_oil"]["protein_g"], 0.0)
+        self.assertEqual(recipe_by_id["olive_oil"]["carbs_g"], 0.0)
+        self.assertEqual(recipe_by_id["olive_oil"]["fat_g"], 9.2)
+        self.assertEqual(recipe_by_id["olive_oil"]["fibre_g"], 0.0)
+
+        self.assertEqual(recipe_by_id["broccoli"]["kcal"], 45.0)
+        self.assertEqual(recipe_by_id["broccoli"]["protein_g"], 4.5)
+        self.assertEqual(recipe_by_id["broccoli"]["carbs_g"], 3.0)
+        self.assertEqual(recipe_by_id["broccoli"]["fat_g"], 0.8)
+        self.assertEqual(recipe_by_id["broccoli"]["fibre_g"], 6.0)
+
+        self.assertEqual(recipe_by_id["cumin"]["kcal"], 18.8)
+        self.assertEqual(recipe_by_id["cumin"]["protein_g"], 0.9)
+        self.assertEqual(recipe_by_id["cumin"]["carbs_g"], 1.7)
+        self.assertEqual(recipe_by_id["cumin"]["fat_g"], 1.1)
+        self.assertEqual(recipe_by_id["cumin"]["fibre_g"], 0.5)
+
+        per_serving_breakdown = engine.calculate_meal_ingredients(
+            self.meals_by_id["chicken_rice_bowl"],
+            self.ingredients_by_id,
+            per_serving_quantity=True,
+        )
+        per_serving_by_id = {item["ingredient_id"]: item for item in per_serving_breakdown}
+        self.assertEqual(per_serving_by_id["chicken"]["quantity"], 200.0)
+        self.assertEqual(per_serving_by_id["olive_oil"]["quantity"], 10.0)
+        for macro_key in engine.MACRO_KEYS:
+            self.assertEqual(
+                per_serving_by_id["olive_oil"][macro_key],
+                recipe_by_id["olive_oil"][macro_key],
+            )
+
 
 class TestShoppingListAndHouseholdScaling(unittest.TestCase):
     """Test household multiplier scaling (int, float, zero), consolidation, and grouping."""
@@ -689,6 +792,47 @@ class TestDashboardPayloadAndRealDataValidation(unittest.TestCase):
         for meal in payload["meal_library"]:
             self.assertIn("per_serving_macros", meal)
             self.assertGreater(meal["per_serving_macros"]["kcal"], 0)
+            self.assertGreater(len(meal["ingredients"]), 0)
+            for ing in meal["ingredients"]:
+                for macro_key in engine.MACRO_KEYS:
+                    self.assertIn(macro_key, ing)
+                    self.assertGreaterEqual(ing[macro_key], 0)
+
+        library_by_id = {meal["id"]: meal for meal in payload["meal_library"]}
+        library_bowl_ings = {
+            ing["ingredient_id"]: ing for ing in library_by_id["chicken_rice_bowl"]["ingredients"]
+        }
+        self.assertEqual(library_bowl_ings["chicken"]["quantity"], 400)
+        self.assertEqual(library_bowl_ings["chicken"]["kcal"], 220.0)
+        self.assertEqual(library_bowl_ings["olive_oil"]["kcal"], 81.3)
+        self.assertEqual(library_bowl_ings["olive_oil"]["fat_g"], 9.2)
+
+        for day in payload["daily_menus"]:
+            for meal in day["meals"]:
+                self.assertIn("ingredients", meal)
+                self.assertGreater(len(meal["ingredients"]), 0)
+                for ing in meal["ingredients"]:
+                    for macro_key in engine.MACRO_KEYS:
+                        self.assertIn(macro_key, ing)
+                        self.assertGreaterEqual(ing[macro_key], 0)
+
+        monday_meals = {meal["slot"]: meal for meal in payload["daily_menus"][0]["meals"]}
+        daily_bowl_ings = {
+            ing["ingredient_id"]: ing for ing in monday_meals["lunch"]["ingredients"]
+        }
+        self.assertEqual(daily_bowl_ings["chicken"]["quantity"], 200.0)
+        self.assertEqual(daily_bowl_ings["chicken"]["kcal"], 220.0)
+        self.assertEqual(daily_bowl_ings["olive_oil"]["quantity"], 10.0)
+        self.assertEqual(daily_bowl_ings["olive_oil"]["kcal"], 81.3)
+        self.assertEqual(daily_bowl_ings["olive_oil"]["fat_g"], 9.2)
+
+        daily_oats_ings = {
+            ing["ingredient_id"]: ing for ing in monday_meals["breakfast"]["ingredients"]
+        }
+        self.assertEqual(daily_oats_ings["milk"]["quantity"], 200.0)
+        self.assertEqual(daily_oats_ings["milk"]["unit"], "ml")
+        self.assertEqual(daily_oats_ings["milk"]["kcal"], 103.0)
+        self.assertEqual(daily_oats_ings["milk"]["protein_g"], 8.2)
 
     def test_build_dashboard_cli_exits_cleanly_when_weekly_plan_missing(self) -> None:
         missing_dir = DATA_DIR / "_nonexistent_plan_dir"
@@ -722,6 +866,10 @@ class TestDashboardPayloadAndRealDataValidation(unittest.TestCase):
             macros = meal["per_serving_macros"]
             self.assertGreater(macros["kcal"], 0, f"Expected > 0 kcal for meal {meal['id']}")
             self.assertGreater(macros["protein_g"], 0, f"Expected > 0 protein for meal {meal['id']}")
+            for ing in meal["ingredients"]:
+                for macro_key in engine.MACRO_KEYS:
+                    self.assertIn(macro_key, ing, f"Missing {macro_key} on ingredient {ing['ingredient_id']}")
+                    self.assertGreaterEqual(ing[macro_key], 0)
 
 
 if __name__ == "__main__":

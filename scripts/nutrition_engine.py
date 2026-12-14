@@ -421,6 +421,75 @@ def quantity_to_grams(quantity: float, unit: str, ingredient: dict[str, Any]) ->
     return float(quantity) * density_factor
 
 
+def calculate_ingredient_macros_raw(
+    ing_entry: dict[str, Any],
+    ingredients_by_id: dict[str, dict[str, Any]],
+    *,
+    servings: float = 1.0,
+    meal_id: str = "",
+) -> dict[str, float]:
+    """Calculate unrounded per-serving macros for a single meal ingredient entry."""
+    ingredient_id = ing_entry["ingredient_id"]
+    if ingredient_id not in ingredients_by_id:
+        context = f"Meal '{meal_id}'" if meal_id else "Meal"
+        raise MissingIngredientError(
+            f"{context} references unknown ingredient_id '{ingredient_id}'."
+        )
+    ingredient = ingredients_by_id[ingredient_id]
+    grams = quantity_to_grams(float(ing_entry["quantity"]), ing_entry["unit"], ingredient)
+    factor = grams / 100.0
+    per_100g = ingredient["per_100g"]
+    divisor = float(servings)
+    return {macro_key: (float(per_100g[macro_key]) * factor) / divisor for macro_key in MACRO_KEYS}
+
+
+def calculate_meal_ingredients(
+    meal: dict[str, Any],
+    ingredients_by_id: dict[str, dict[str, Any]],
+    *,
+    per_serving_quantity: bool = False,
+    decimals: int = 1,
+) -> list[dict[str, Any]]:
+    """Build enriched ingredient entries with calculated per-serving macros."""
+    servings = float(meal["default_servings"])
+    enriched_ingredients: list[dict[str, Any]] = []
+    for ing_entry in meal["ingredients"]:
+        ingredient_id = ing_entry["ingredient_id"]
+        macros_raw = calculate_ingredient_macros_raw(
+            ing_entry,
+            ingredients_by_id,
+            servings=servings,
+            meal_id=meal["id"],
+        )
+        macros = _round_macros(macros_raw, decimals=decimals)
+        ingredient = ingredients_by_id[ingredient_id]
+
+        quantity: float | int
+        if per_serving_quantity:
+            quantity = round(float(ing_entry["quantity"]) / servings, decimals)
+        else:
+            quantity = ing_entry["quantity"]
+
+        item: dict[str, Any] = {
+            "ingredient_id": ingredient_id,
+            "name": ingredient["name"],
+            "quantity": quantity,
+            "unit": ing_entry["unit"],
+            "kcal": macros["kcal"],
+            "protein_g": macros["protein_g"],
+            "carbs_g": macros["carbs_g"],
+            "fat_g": macros["fat_g"],
+            "fibre_g": macros["fibre_g"],
+        }
+        if ing_entry.get("prep_note"):
+            item["prep_note"] = ing_entry["prep_note"]
+        if ing_entry.get("display_note") and (not per_serving_quantity or servings == 1.0):
+            item["display_note"] = ing_entry["display_note"]
+        enriched_ingredients.append(item)
+
+    return enriched_ingredients
+
+
 def calculate_meal_macros_raw(
     meal: dict[str, Any],
     ingredients_by_id: dict[str, dict[str, Any]],
@@ -569,6 +638,10 @@ def calculate_daily_and_weekly_nutrition(
         meal_id: calculate_meal_macros_raw(meal, ingredients_by_id)
         for meal_id, meal in meals_by_id.items()
     }
+    meal_ingredients_cache: dict[str, list[dict[str, Any]]] = {
+        meal_id: calculate_meal_ingredients(meal, ingredients_by_id, per_serving_quantity=True)
+        for meal_id, meal in meals_by_id.items()
+    }
 
     daily_menus: list[dict[str, Any]] = []
     weekly_totals_raw = _zero_macros()
@@ -603,6 +676,7 @@ def calculate_daily_and_weekly_nutrition(
                     "is_leftover": is_leftover,
                     "per_serving_macros": _round_macros(per_serving_raw),
                     "personal_macros": _round_macros(personal_raw),
+                    "ingredients": [dict(item) for item in meal_ingredients_cache[meal_id]],
                 }
             )
 
@@ -823,20 +897,11 @@ def build_meal_library(
     """Return the full meal library enriched with calculated per-serving macros."""
     library: list[dict[str, Any]] = []
     for meal in meals_data["meals"]:
-        enriched_ingredients: list[dict[str, Any]] = []
-        for ing_entry in meal["ingredients"]:
-            ingredient = ingredients_by_id[ing_entry["ingredient_id"]]
-            item: dict[str, Any] = {
-                "ingredient_id": ing_entry["ingredient_id"],
-                "name": ingredient["name"],
-                "quantity": ing_entry["quantity"],
-                "unit": ing_entry["unit"],
-            }
-            if ing_entry.get("prep_note"):
-                item["prep_note"] = ing_entry["prep_note"]
-            if ing_entry.get("display_note"):
-                item["display_note"] = ing_entry["display_note"]
-            enriched_ingredients.append(item)
+        enriched_ingredients = calculate_meal_ingredients(
+            meal,
+            ingredients_by_id,
+            per_serving_quantity=False,
+        )
 
         entry: dict[str, Any] = {
             "id": meal["id"],

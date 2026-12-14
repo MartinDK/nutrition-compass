@@ -681,6 +681,20 @@ button {
   font-size: 13px;
 }
 
+.ingredient-row--with-macros {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+  padding: 7px 0;
+}
+
+.ingredient-row-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .ingredient-name {
   min-width: 0;
   color: var(--text);
@@ -702,6 +716,20 @@ button {
   display: block;
   font-size: 11px;
   font-weight: 400;
+  color: var(--text-muted);
+}
+
+.ingredient-macros {
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ingredient-attribution {
+  margin: 10px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
   color: var(--text-muted);
 }
 
@@ -1286,6 +1314,23 @@ button {
 
 .cmd-ref-desc {
   color: var(--text-muted);
+}
+
+.help-info-block {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-subtle);
+}
+
+.help-info-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+.help-info-text + .help-info-text {
+  margin-top: 8px;
 }
 
 /* --------------------------------------------------------------------------

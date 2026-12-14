@@ -93,8 +93,26 @@
             'python3 -m http.server 8080 --directory dashboard --bind "$(tailscale ip -4)"'
         }
       ]
+    },
+    {
+      id: "nutrition-data",
+      title: "NUTRITION DATA",
+      meta: "Source & calculation basis",
+      items: [
+        {
+          type: "info",
+          title: "FSANZ Australian Food Composition Database (AFCD)",
+          paragraphs: [
+            "All calories, macronutrients, and fibre values are calculated deterministically from data/ingredients.json using FSANZ Australian Food Composition Database (AFCD) per-100g reference values.",
+            "Reference weights use raw/dry weights for meats, grains, pasta, and oats, and drained weights for canned goods. Liquid ingredients recorded in ml are converted to grams using each item's density factor."
+          ]
+        }
+      ]
     }
   ];
+
+  var AFCD_ATTRIBUTION_TEXT =
+    "Values calculated from FSANZ Australian Food Composition Database (AFCD) per 100g raw/dry reference data.";
 
   var MACRO_SPECS = [
     { key: "kcal", label: "Calories", unit: "kcal", short: "kcal" },
@@ -783,10 +801,45 @@
     ];
   }
 
+  function hasIngredientMacros(ing) {
+    return (
+      ing &&
+      typeof ing.kcal === "number" &&
+      typeof ing.protein_g === "number" &&
+      typeof ing.carbs_g === "number" &&
+      typeof ing.fat_g === "number" &&
+      typeof ing.fibre_g === "number"
+    );
+  }
+
+  function formatIngredientMacros(ing) {
+    return (
+      formatNumber(ing.kcal, 0) +
+      " kcal · " +
+      formatNumber(ing.protein_g, 1) +
+      "g P · " +
+      formatNumber(ing.carbs_g, 1) +
+      "g C · " +
+      formatNumber(ing.fat_g, 1) +
+      "g F · " +
+      formatNumber(ing.fibre_g, 1) +
+      "g fibre"
+    );
+  }
+
+  function renderIngredientAttribution() {
+    return el("p", {
+      className: "ingredient-attribution",
+      text: AFCD_ATTRIBUTION_TEXT
+    });
+  }
+
   function renderRecipeIngredients(ingredients, options) {
     var opts = options || {};
     var scale = opts.scale === undefined ? 1 : opts.scale;
     var householdScale = opts.householdScale;
+    var showMacros = Boolean(opts.showMacros);
+    var macroPrefix = opts.macroPrefix || "";
     var showHouseholdQty =
       typeof householdScale === "number" &&
       householdScale > 0 &&
@@ -815,20 +868,35 @@
       var qtyNodes = [formatQuantity(scaledQty, ing.unit)];
       if (showHouseholdQty) {
         var hhQty = Number(ing.quantity) * householdScale;
+        var cookLabel =
+          typeof opts.householdMultiplier === "number" && opts.householdMultiplier > 0
+            ? "cook (" + formatMultiplier(opts.householdMultiplier) + "): "
+            : "cook: ";
         qtyNodes.push(
           el("span", {
             className: "ingredient-hh-qty",
-            text: "cook: " + formatQuantity(hhQty, ing.unit)
+            text: cookLabel + formatQuantity(hhQty, ing.unit)
           })
         );
       }
 
-      list.appendChild(
-        el("li", { className: "ingredient-row" }, [
-          nameWrap,
-          el("span", { className: "ingredient-qty" }, qtyNodes)
-        ])
-      );
+      var qtyWrap = el("span", { className: "ingredient-qty" }, qtyNodes);
+
+      if (showMacros && hasIngredientMacros(ing)) {
+        list.appendChild(
+          el("li", { className: "ingredient-row ingredient-row--with-macros" }, [
+            el("div", { className: "ingredient-row-top" }, [nameWrap, qtyWrap]),
+            el("div", {
+              className: "ingredient-macros",
+              text: macroPrefix + formatIngredientMacros(ing)
+            })
+          ])
+        );
+      } else {
+        list.appendChild(
+          el("li", { className: "ingredient-row" }, [nameWrap, qtyWrap])
+        );
+      }
     }
     return list;
   }
@@ -1098,15 +1166,27 @@
 
     if (isExpanded) {
       var detailBody;
-      if (!recipe) {
+      var useDailyIngredients =
+        Array.isArray(mealEntry.ingredients) && mealEntry.ingredients.length > 0;
+      if (!recipe && !useDailyIngredients) {
         detailBody = el("p", {
           className: "status-note",
           text: "Recipe details for this meal were not found in meal_library."
         });
       } else {
-        var defaultServings = Number(recipe.default_servings || 1);
-        var personalScale = personalServings / defaultServings;
-        var householdScale = householdMultiplier / defaultServings;
+        var defaultServings = Number((recipe && recipe.default_servings) || 1);
+        var personalScale = useDailyIngredients
+          ? personalServings
+          : personalServings / defaultServings;
+        var householdScale = useDailyIngredients
+          ? householdMultiplier
+          : householdMultiplier / defaultServings;
+        var ingredientsSource = useDailyIngredients
+          ? mealEntry.ingredients
+          : ((recipe && recipe.ingredients) || []);
+        var hasScaledHousehold =
+          householdMultiplier > 0 && Math.abs(householdScale - personalScale) > 1e-6;
+        var showServingPrefix = hasScaledHousehold || personalServings !== 1;
 
         var hhDescription = mealEntry.is_leftover
           ? formatMultiplier(householdMultiplier) + " (leftover)"
@@ -1118,7 +1198,7 @@
           el("span", null, ["Personal portion: ", el("strong", { text: formatMultiplier(personalServings) })]),
           el("span", null, ["Household multiplier: ", el("strong", { text: hhDescription })])
         ];
-        if (recipe.prep_time_min !== undefined && recipe.prep_time_min !== null) {
+        if (recipe && recipe.prep_time_min !== undefined && recipe.prep_time_min !== null) {
           metaItems.push(
             el("span", null, ["Prep time: ", el("strong", { text: recipe.prep_time_min + " min" })])
           );
@@ -1130,16 +1210,22 @@
             el("div", null, [
               el("h3", {
                 className: "detail-subheading",
-                text: "Personal portion ingredients"
+                text: showServingPrefix
+                  ? "Personal portion ingredients (macros per 1× serving)"
+                  : "Personal portion ingredients"
               }),
-              renderRecipeIngredients(recipe.ingredients || [], {
+              renderRecipeIngredients(ingredientsSource, {
                 scale: personalScale,
-                householdScale: householdMultiplier > 0 ? householdScale : null
-              })
+                householdScale: householdMultiplier > 0 ? householdScale : null,
+                householdMultiplier: householdMultiplier,
+                showMacros: true,
+                macroPrefix: showServingPrefix ? "1× serving: " : ""
+              }),
+              renderIngredientAttribution()
             ]),
             el("div", null, [
               el("h3", { className: "detail-subheading", text: "Preparation instructions" }),
-              renderInstructions(recipe.instructions)
+              renderInstructions(recipe ? recipe.instructions : [])
             ])
           ])
         ];
@@ -1772,10 +1858,10 @@
         );
       }
 
-      var ingHeading =
-        Number(meal.default_servings) === 1
-          ? "Ingredients (1 serving)"
-          : "Ingredients (" + formatNumber(meal.default_servings, 1) + " servings)";
+      var isMultiServe = Number(meal.default_servings) !== 1;
+      var ingHeading = isMultiServe
+        ? "Ingredients (" + formatNumber(meal.default_servings, 1) + " servings · macros per 1× serving)"
+        : "Ingredients (1 serving)";
 
       children.push(
         el("div", { className: "meal-detail" }, [
@@ -1783,7 +1869,12 @@
           el("div", { className: "detail-grid" }, [
             el("div", null, [
               el("h3", { className: "detail-subheading", text: ingHeading }),
-              renderRecipeIngredients(meal.ingredients || [], { scale: 1 })
+              renderRecipeIngredients(meal.ingredients || [], {
+                scale: 1,
+                showMacros: true,
+                macroPrefix: isMultiServe ? "1× serving: " : ""
+              }),
+              renderIngredientAttribution()
             ]),
             el("div", null, [
               el("h3", { className: "detail-subheading", text: "Preparation instructions" }),
@@ -1862,6 +1953,21 @@
   }
 
   function renderHelpItem(item) {
+    if (item.type === "info") {
+      var infoBody = el("div", { className: "help-info-block" });
+      for (var p = 0; p < item.paragraphs.length; p++) {
+        infoBody.appendChild(
+          el("p", { className: "help-info-text", text: item.paragraphs[p] })
+        );
+      }
+      return el("div", { className: "help-item" }, [
+        el("div", { className: "help-item-head" }, [
+          el("h3", { className: "help-item-title", text: item.title })
+        ]),
+        infoBody
+      ]);
+    }
+
     if (item.type === "reference") {
       var cmdList = el("ul", { className: "cmd-ref-list" });
       for (var i = 0; i < item.commands.length; i++) {
