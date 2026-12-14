@@ -4,6 +4,7 @@
   var DATA_URL = "./dashboard-data.json";
   var THEME_STORAGE_KEY = "nutrition-compass:theme";
   var SHOPPING_STORAGE_PREFIX = "nutrition-compass:shopping:";
+  var REMOVAL_QUEUE_STORAGE_KEY = "nutrition-compass:removal-queue";
   var VALID_VIEWS = ["today", "week", "shopping", "library", "help"];
 
   var HELP_SECTIONS = [
@@ -127,6 +128,7 @@
     expandedLibraryIds: Object.create(null),
     collapsedBatchIds: Object.create(null),
     shoppingChecked: Object.create(null),
+    removalQueue: Object.create(null),
     hideChecked: false,
     libraryFilter: "all",
     loadError: null
@@ -306,6 +308,14 @@
     }
   }
 
+  function safeStorageRemove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch (_) {
+      // Ignore storage errors in restricted contexts.
+    }
+  }
+
   function fallbackCopyText(text) {
     var textarea = document.createElement("textarea");
     textarea.value = text;
@@ -431,6 +441,118 @@
   }
 
   /* ------------------------------------------------------------------------
+     Library Removal Queue Persistence & Prompt Builder
+     ------------------------------------------------------------------------ */
+
+  function loadAndPruneRemovalQueue() {
+    state.removalQueue = Object.create(null);
+    var raw = safeStorageGet(REMOVAL_QUEUE_STORAGE_KEY);
+    if (!raw) {
+      return;
+    }
+
+    var storedIds = [];
+    var needsSave = false;
+    try {
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        storedIds = parsed;
+      } else if (parsed && typeof parsed === "object") {
+        storedIds = Object.keys(parsed).filter(function (id) {
+          return Boolean(parsed[id]);
+        });
+        needsSave = true;
+      } else {
+        needsSave = true;
+      }
+    } catch (_) {
+      safeStorageRemove(REMOVAL_QUEUE_STORAGE_KEY);
+      return;
+    }
+
+    for (var i = 0; i < storedIds.length; i++) {
+      var id = storedIds[i];
+      if (typeof id === "string" && state.mealsById[id]) {
+        if (state.removalQueue[id]) {
+          needsSave = true;
+        }
+        state.removalQueue[id] = true;
+      } else {
+        needsSave = true;
+      }
+    }
+
+    if (needsSave) {
+      saveRemovalQueue();
+    }
+  }
+
+  function saveRemovalQueue() {
+    var ids = Object.keys(state.removalQueue);
+    if (ids.length === 0) {
+      safeStorageRemove(REMOVAL_QUEUE_STORAGE_KEY);
+      return;
+    }
+    safeStorageSet(REMOVAL_QUEUE_STORAGE_KEY, JSON.stringify(ids));
+  }
+
+  function getQueuedRemovalMeals() {
+    var meals = (state.data && state.data.meal_library) || [];
+    var queued = [];
+    for (var i = 0; i < meals.length; i++) {
+      var meal = meals[i];
+      if (meal && meal.id && state.removalQueue[meal.id]) {
+        queued.push(meal);
+      }
+    }
+    return queued;
+  }
+
+  function buildRemovalPrompt(queuedMeals) {
+    var header =
+      queuedMeals.length === 1
+        ? "Remove this meal from my meal library:"
+        : "Remove these meals from my meal library:";
+    var lines = [];
+    for (var i = 0; i < queuedMeals.length; i++) {
+      lines.push("- " + queuedMeals[i].name + " (" + queuedMeals[i].id + ")");
+    }
+    return header + "\n" + lines.join("\n");
+  }
+
+  function resetRemovalCopyButton() {
+    var copyBtn = document.getElementById("removal-bar-copy");
+    if (!copyBtn) {
+      return;
+    }
+    if (copyBtn._copyResetTimer) {
+      clearTimeout(copyBtn._copyResetTimer);
+      copyBtn._copyResetTimer = null;
+    }
+    copyBtn.textContent = "Copy prompt";
+    copyBtn.classList.remove("is-active");
+  }
+
+  function renderRemovalBar() {
+    var bar = document.getElementById("library-removal-bar");
+    var countEl = document.getElementById("removal-bar-count");
+    if (!bar || !countEl) {
+      return;
+    }
+    var queuedMeals = state.activeView === "library" && state.data ? getQueuedRemovalMeals() : [];
+    if (queuedMeals.length === 0) {
+      bar.hidden = true;
+      resetRemovalCopyButton();
+      return;
+    }
+    countEl.textContent =
+      queuedMeals.length === 1
+        ? "1 meal queued for removal"
+        : queuedMeals.length + " meals queued for removal";
+    bar.hidden = false;
+  }
+
+  /* ------------------------------------------------------------------------
      Navigation & Routing
      ------------------------------------------------------------------------ */
 
@@ -452,6 +574,7 @@
       }
     }
     syncNavTabs();
+    renderRemovalBar();
     renderApp();
   }
 
@@ -525,6 +648,7 @@
           state.mealsById = indexMealLibrary(payload.meal_library);
           state.selectedDayIndex = detectInitialDayIndex(payload.daily_menus);
           loadShoppingCheckedState();
+          loadAndPruneRemovalQueue();
         });
       })
       .catch(function (err) {
@@ -536,6 +660,7 @@
       })
       .finally(function () {
         renderFooter();
+        renderRemovalBar();
         renderApp();
       });
   }
@@ -1520,7 +1645,8 @@
           el("span", { className: "col-num", text: "Prot" }),
           el("span", { className: "col-num", text: "Carb" }),
           el("span", { className: "col-num", text: "Fat" }),
-          el("span", { className: "col-num", text: "Fibre" })
+          el("span", { className: "col-num", text: "Fibre" }),
+          el("span", { className: "col-center", text: "Remove" })
         ])
       );
 
@@ -1541,8 +1667,14 @@
 
   function renderLibraryMealRow(meal) {
     var isExpanded = Boolean(state.expandedLibraryIds[meal.id]);
+    var isQueued = Boolean(state.removalQueue[meal.id]);
     var subTags = [];
 
+    if (isQueued) {
+      subTags.push(
+        el("span", { className: "inline-tag inline-tag--warning", text: "Queued for removal" })
+      );
+    }
     if (meal.batch_friendly) {
       subTags.push(el("span", { className: "inline-tag inline-tag--accent", text: "Batch" }));
     }
@@ -1560,7 +1692,7 @@
       "button",
       {
         type: "button",
-        className: "meal-row-trigger",
+        className: "meal-row-trigger meal-row-trigger--library",
         "aria-expanded": isExpanded ? "true" : "false",
         onClick: function () {
           state.expandedLibraryIds[meal.id] = !state.expandedLibraryIds[meal.id];
@@ -1579,7 +1711,37 @@
       ].concat(renderMacroCells(meal.per_serving_macros))
     );
 
-    var children = [trigger];
+    var removeCheckbox = el("input", {
+      type: "checkbox",
+      className: "library-remove-checkbox",
+      checked: isQueued,
+      "aria-label": "Queue " + meal.name + " for removal",
+      onChange: function () {
+        if (removeCheckbox.checked) {
+          state.removalQueue[meal.id] = true;
+        } else {
+          delete state.removalQueue[meal.id];
+        }
+        saveRemovalQueue();
+        resetRemovalCopyButton();
+        renderRemovalBar();
+        renderApp();
+      }
+    });
+
+    var removeLabel = el(
+      "label",
+      {
+        className: "library-remove-label",
+        title: isQueued ? "Remove from deletion queue" : "Queue for removal"
+      },
+      [
+        removeCheckbox,
+        el("span", { className: "library-remove-text", "aria-hidden": "true", text: "Remove" })
+      ]
+    );
+
+    var children = [el("div", { className: "library-row-bar" }, [trigger, removeLabel])];
 
     if (isExpanded) {
       var metaItems = [
@@ -1632,7 +1794,16 @@
       );
     }
 
-    return el("div", { className: "meal-row-item" + (isExpanded ? " is-expanded" : "") }, children);
+    return el(
+      "div",
+      {
+        className:
+          "meal-row-item" +
+          (isExpanded ? " is-expanded" : "") +
+          (isQueued ? " is-queued-removal" : "")
+      },
+      children
+    );
   }
 
   /* ------------------------------------------------------------------------
@@ -1894,6 +2065,40 @@
       tabs[i].addEventListener("click", function (event) {
         var view = event.currentTarget.getAttribute("data-view");
         setActiveView(view);
+      });
+    }
+
+    var removalClearBtn = document.getElementById("removal-bar-clear");
+    if (removalClearBtn) {
+      removalClearBtn.addEventListener("click", function () {
+        state.removalQueue = Object.create(null);
+        saveRemovalQueue();
+        resetRemovalCopyButton();
+        renderRemovalBar();
+        renderApp();
+      });
+    }
+
+    var removalCopyBtn = document.getElementById("removal-bar-copy");
+    if (removalCopyBtn) {
+      removalCopyBtn.addEventListener("click", function () {
+        var queuedMeals = getQueuedRemovalMeals();
+        if (queuedMeals.length === 0) {
+          return;
+        }
+        var promptText = buildRemovalPrompt(queuedMeals);
+        copyTextToClipboard(promptText).then(function (ok) {
+          if (removalCopyBtn._copyResetTimer) {
+            clearTimeout(removalCopyBtn._copyResetTimer);
+          }
+          removalCopyBtn.textContent = ok ? "Copied" : "Copy failed";
+          removalCopyBtn.classList.toggle("is-active", Boolean(ok));
+          removalCopyBtn._copyResetTimer = setTimeout(function () {
+            removalCopyBtn.textContent = "Copy prompt";
+            removalCopyBtn.classList.remove("is-active");
+            removalCopyBtn._copyResetTimer = null;
+          }, 1500);
+        });
       });
     }
 

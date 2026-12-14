@@ -191,6 +191,15 @@ button {
   color: var(--text);
 }
 
+.btn-outline--accent {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-outline--accent:hover {
+  background-color: var(--accent-tint);
+}
+
 .theme-toggle {
   border-color: var(--accent);
   color: var(--accent);
@@ -297,6 +306,12 @@ button {
 .inline-tag--accent {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.inline-tag--warning {
+  border-color: var(--warning);
+  color: var(--warning);
+  background-color: var(--warning-tint);
 }
 
 .text-muted {
@@ -504,11 +519,16 @@ button {
 }
 
 .row-list-head--library {
-  grid-template-columns: 96px minmax(0, 1fr) 78px 66px 66px 60px 66px;
+  grid-template-columns: 96px minmax(0, 1fr) 78px 66px 66px 60px 66px 68px;
 }
 
 .col-num {
   text-align: right;
+  white-space: nowrap;
+}
+
+.col-center {
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -990,6 +1010,128 @@ button {
   padding: 6px 12px;
 }
 
+.library-row-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.meal-row-trigger--library {
+  flex: 1;
+  min-width: 0;
+}
+
+.library-remove-label {
+  width: 68px;
+  flex-shrink: 0;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: background-color 0.1s ease, color 0.12s ease;
+}
+
+.library-remove-label:hover {
+  background-color: var(--bg-hover);
+  color: var(--warning);
+}
+
+.library-remove-text {
+  display: none;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.library-remove-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 0;
+  border: 1px solid var(--border);
+  background-color: transparent;
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.library-remove-label:hover .library-remove-checkbox {
+  border-color: var(--warning);
+}
+
+.library-remove-checkbox:checked {
+  border-color: var(--warning);
+  background-color: var(--warning-tint);
+}
+
+.library-remove-checkbox:checked::after {
+  content: "×";
+  color: var(--warning);
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.meal-row-item.is-expanded > .library-row-bar {
+  background-color: var(--bg-subtle);
+}
+
+.meal-row-item.is-queued-removal > .library-row-bar {
+  background-color: var(--warning-tint);
+}
+
+.meal-row-item.is-queued-removal .meal-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.meal-row-item.is-queued-removal .macro-val {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.removal-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 15;
+  background-color: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+}
+
+.removal-bar[hidden] {
+  display: none;
+}
+
+.removal-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.removal-bar-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--warning);
+  letter-spacing: 0.02em;
+}
+
+.removal-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 /* --------------------------------------------------------------------------
    Help View
    -------------------------------------------------------------------------- */
@@ -1319,6 +1461,37 @@ button {
   .meal-detail,
   .batch-body {
     padding: 12px 8px 14px 10px;
+  }
+
+  .library-row-bar {
+    position: relative;
+    display: block;
+  }
+
+  .meal-row-trigger--library {
+    padding-top: 10px;
+  }
+
+  .meal-row-trigger--library .meal-slot {
+    min-height: 28px;
+    padding-right: 96px;
+  }
+
+  .library-remove-label {
+    position: absolute;
+    top: 2px;
+    right: 0;
+    width: auto;
+    min-height: 42px;
+    padding: 4px 6px;
+  }
+
+  .library-remove-text {
+    display: inline;
+  }
+
+  .removal-bar-actions {
+    margin-left: auto;
   }
 
   .cmd-ref-row {
